@@ -134,7 +134,7 @@ enum class MetadataTag(
         private val setFieldRegexForm = Regex("""\(\?s\)\^ \(\?P<(\w+)>.+\)""")
 
         /** Older commands in history wrote these as VALUE:field, so compare both forms as the same command */
-        fun normalizeForComparison(command: String) = command.replace(setFieldRegexForm, "$1\\"")
+        fun normalizeForComparison(command: String) = command.replace(setFieldRegexForm, "$1")
 
         private fun readValue(json: JsonObject, source: String): String? {
             val element = json.get(source) ?: return null
