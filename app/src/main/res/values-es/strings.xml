@@ -587,7 +587,7 @@
         <item quantity="other">Cada %d minutos</item>
     </plurals>
     <string name="bgutils_pot_generation_server">Servidor HTTP</string>
-    <string name="bgutils_info">Un proveedor de tokens de prueba-de-origen (POT) para yt-dlp.\nMientras este activo, YTDLnis crea el servidor HTTP que genera el POT e instala el plugin relacionado que usa yt-dlp.</string>
+    <string name="bgutils_info">Un proveedor de tokens de prueba-de-origen (POT) para yt-dlp.\nMientras este activo, Apex crea el servidor HTTP que genera el POT e instala el plugin relacionado que usa yt-dlp.</string>
     <string name="bgutils_pot_generation_script">Script de generación</string>
     <string name="bgutils_pot_generation_script_summary">Cada llamada a yt-dlp implica el costo adicional de iniciar un nuevo proceso de runtime de JavaScript para ejecutar el script. Este método no se recomienda para usos con un alto nivel de concurrencia.</string>
     <string name="bgutils_pot_server_summary">Este es un servidor HTTP de JavaScript en el puerto 4416. Si está detenido, el servidor se inicia automáticamente cuando comienza a ejecutarse la cola de descargas o cuando se programa la observación de fuentes. Para apagarlo, ¡tienes que hacerlo manualmente desde las notificaciones!</string>
@@ -599,7 +599,7 @@
     <string name="notset">No establecido</string>
     <string name="external">Externo</string>
     <string name="exit">Salir</string>
-    <string name="packages_description">Los paquetes son aplicaciones de ayuda que usa YTDLnis para ayudar con los comandos de yt-dlp. Algunos de ellos vienen incluidos, pero puedes instalar nuevas versiones que se publiquen sin la necesidad de actualizar la aplicación. Los apk instalados reemplazarán las versiones incluidas que usa la aplicación.</string>
+    <string name="packages_description">Los paquetes son aplicaciones de ayuda que usa Apex para ayudar con los comandos de yt-dlp. Algunos de ellos vienen incluidos, pero puedes instalar nuevas versiones que se publiquen sin la necesidad de actualizar la aplicación. Los apk instalados reemplazarán las versiones incluidas que usa la aplicación.</string>
     <string name="bgutils_pot_generation_script_info">Para poder usar el proveedor POT de BgUtils, la aplicación necesita descargar e instalar el repositorio Brainicism/bgutil-ytdlp-pot-provider desde github. Esto puede tomar un tiempo en completarse. ¿Deseas continuar ahora?</string>
     <string name="search_results">Resultados de búsqueda</string>
     <string name="burn_subs">Incrustar subtítulos</string>
@@ -669,7 +669,7 @@
     <string name="installer_system_unavailable">No disponible en esta compilación. Tome Shizuku o una apl de instalador a continuación</string>
     <string name="installer_shizuku_description">Instala en el segundo plano a través de Shizuku</string>
     <string name="installer_shizuku_not_running">Shizuku no está ejecutando. Inícielo primero</string>
-    <string name="allow_install_unknown_apps">Concede YTDLnis para instalar las aplis, después inténtelo de nuevo</string>
+    <string name="allow_install_unknown_apps">Concede Apex para instalar las aplis, después inténtelo de nuevo</string>
     <string name="install_cancelled">Instalación cancelada</string>
     <string name="install_failed_code">Instalación incorrecta (código %1$s)</string>
     <string name="install_failed_incompatible">Instalación incorrecta: la versión instalada está firmada con una clave diferente. Desinstálelo primero</string>
@@ -694,7 +694,7 @@
     <string name="download_anyway">Descargas a pesar de todo</string>
     <string name="write_ytdlp_terminal">Auto escribir yt-dlp en el terminal</string>
     <string name="clear">Vaciar</string>
-    <string name="welcome_title">Bienvenido a YTDLnis</string>
+    <string name="welcome_title">Bienvenido a Apex</string>
     <string name="welcome_subtitle">Descarga vídeo y audio utilizando yt-dip. Primero, vamos a preparar algunas cosas.</string>
     <string name="welcome_get_started">Comienzo</string>
     <string name="welcome_restore_backup">Restaurar desde respaldo</string>
@@ -704,7 +704,7 @@
     <string name="welcome_guide_summary">La guía cubre todo sobre la app, descarga, plantillas de comando y reparaciones de problemas comunes. Puede abrirlo en cualquier momento desde el sitio web.</string>
     <string name="welcome_open_guide">Abrir guía</string>
     <string name="welcome_permissions_title">Permisos</string>
-    <string name="welcome_permissions_summary">YTDLnis mejor funciona con estos. Puede cambiarlos más tarde en los ajustes.</string>
+    <string name="welcome_permissions_summary">Apex mejor funciona con estos. Puede cambiarlos más tarde en los ajustes.</string>
     <string name="welcome_perm_storage">Acceso de almacenaje</string>
     <string name="welcome_perm_storage_summary">Necesario para guardar sus descargas al dispositivo.</string>
     <string name="welcome_perm_notifications">Notificaciones</string>
@@ -719,7 +719,7 @@
     <string name="welcome_perm_folders_header">Carpetas restauradas</string>
     <string name="welcome_perm_folders_summary">Su copia de respaldo utiliza estas carpetas, pero la apl perdió el acceso a ellas. Conceda cada uno de nuevo, o tome una carpeta diferente a utilizar en su lugar.</string>
     <string name="welcome_updates_title">Actualizaciones</string>
-    <string name="welcome_updates_summary">Elija como YTDLnis se mantiene actualizado.</string>
+    <string name="welcome_updates_summary">Elija como Apex se mantiene actualizado.</string>
     <string name="welcome_next">Siguiente</string>
     <string name="welcome_finish">Finalizar</string>
     <string name="background">Fondo</string>
