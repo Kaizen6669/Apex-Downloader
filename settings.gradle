@@ -16,4 +16,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Apex"
 
-include ':common', ':app', ':library', ':ffmpeg'
+include ':app'
