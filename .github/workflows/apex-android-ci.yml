@@ -76,6 +76,15 @@ jobs:
       - name: Run bundled Python plugin tests
         run: python3 -m unittest discover -s app/src/test/python -v
 
+      - name: Run Android instrumentation smoke test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          script: bash ./gradlew --no-daemon :app:connectedGithubDebugAndroidTest
+
       - name: Run Apex debug unit tests
         run: bash ./gradlew --no-daemon :app:testGithubDebugUnitTest
 
