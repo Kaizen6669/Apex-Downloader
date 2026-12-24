@@ -84,8 +84,8 @@ jobs:
               "",
           ]
           with open(Path.cwd() / "apk-size-report.md", "w", encoding="utf-8") as output:
-              output.write("\\n".join(report))
-          print("\\n".join(report))
+              output.write("\n".join(report))
+          print("\n".join(report))
           PY
           cat apk-size-report.md >> "$GITHUB_STEP_SUMMARY"
 
