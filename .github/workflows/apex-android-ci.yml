@@ -3,10 +3,12 @@ name: Apex Android CI
 on:
   push:
     branches:
+      - main
       - apex-dev
       - cleanup/dead-code
   pull_request:
     branches:
+      - main
       - apex-dev
       - cleanup/dead-code
   workflow_dispatch:
