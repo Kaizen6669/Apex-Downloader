@@ -11,3 +11,9 @@
 *.png
 app/src/main/jniLibs
 .kotlin
+
+# Signing material (never commit release keys)
+*.jks
+*.keystore
+*.p12
+*.pfx
