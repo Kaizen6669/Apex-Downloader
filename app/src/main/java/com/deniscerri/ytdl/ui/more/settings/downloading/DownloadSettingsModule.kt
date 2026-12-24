@@ -341,7 +341,7 @@ object DownloadSettingsModule : SettingModule {
 
     private fun setShareAlias(context: Context, alias: String, enabled: Boolean) {
         context.packageManager.setComponentEnabledSetting(
-            ComponentName(context, "com.deniscerri.ytdl.$alias"),
+            ComponentName(context, "${context.packageName}.com.deniscerri.ytdl.$alias"),
             if (enabled) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
             PackageManager.DONT_KILL_APP)
     }
