@@ -607,13 +607,20 @@
         <service
             android:name=".services.BgUtilsPoTokenGeneratorService"
             android:foregroundServiceType="specialUse"
-            android:exported="false"
-            />
+            android:exported="false">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Runs the local proof-of-origin token provider while supported downloads need it." />
+        </service>
 
         <service
             android:name=".services.TerminalSessionService"
             android:foregroundServiceType="specialUse"
-            android:exported="false" />
+            android:exported="false">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps an active user-started terminal session available while the user works in the terminal." />
+        </service>
 
         <service
             android:name="androidx.room.MultiInstanceInvalidationService"
