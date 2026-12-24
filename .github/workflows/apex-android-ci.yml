@@ -55,6 +55,40 @@ jobs:
       - name: Validate optimized release variant
         run: bash ./gradlew --no-daemon :app:assembleGithubRelease
 
+      - name: Report actual APK sizes
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          summary = []
+          root = Path("app/build/outputs/apk/github")
+          for variant in ("debug", "release"):
+              for apk in sorted((root / variant).glob("*.apk")):
+                  with ZipFile(apk) as archive:
+                      native_bytes = sum(
+                          entry.file_size for entry in archive.infolist()
+                          if entry.filename.startswith("lib/")
+                      )
+                  summary.append(
+                      f"| {variant} | {apk.name} | {apk.stat().st_size / 1024 / 1024:.2f} MiB | "
+                      f"{native_bytes / 1024 / 1024:.2f} MiB |"
+                  )
+          report = [
+              "### Apex APK size report",
+              "",
+              "| Variant | APK | APK size | Native libraries |",
+              "|---|---|---:|---:|",
+              *summary,
+              "",
+          ]
+          with open(Path.cwd() / "apk-size-report.md", "w", encoding="utf-8") as output:
+              output.write("\\n".join(report))
+          print("\\n".join(report))
+          PY
+          cat apk-size-report.md >> "$GITHUB_STEP_SUMMARY"
+
       # Keep each architecture in its own artifact so users only download what they need.
       - name: Upload ARM64 APK
         uses: actions/upload-artifact@v4
