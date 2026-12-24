@@ -39,6 +39,7 @@ import com.deniscerri.ytdl.ui.more.terminal.virtualkeys.VirtualKeysListener
 import com.deniscerri.ytdl.ui.more.terminal.virtualkeys.VirtualKeysView
 import com.deniscerri.ytdl.util.FileUtil
 import com.deniscerri.ytdl.util.NotificationUtil
+import com.deniscerri.ytdl.ui.more.terminal.escapeForDoubleQuotedShellArgument
 import com.deniscerri.ytdl.util.UiUtil
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomappbar.BottomAppBar
@@ -371,7 +372,8 @@ class TerminalFragment : Fragment() {
                         delay(500)
                         withContext(Dispatchers.Main) {
                             val writeYTDLPTerminal = sharedPreferences.getBoolean("write_ytdlp_terminal", true)
-                            session.write("${if (writeYTDLPTerminal) "" else "yt-dlp"} \"$sessionShareURL\"")
+                            val escapedShare = escapeForDoubleQuotedShellArgument(sessionShareURL)
+                            session.write("${if (writeYTDLPTerminal) "" else "yt-dlp"} \"$escapedShare\"")
                         }
                     }
                 }
