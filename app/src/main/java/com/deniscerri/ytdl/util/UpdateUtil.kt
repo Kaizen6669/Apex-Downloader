@@ -210,8 +210,14 @@ class UpdateUtil(var context: Context) {
                 }
 
                 val downloadUrl = URL(asset.browser_download_url)
-                if (!downloadUrl.protocol.equals("https", ignoreCase = true)) {
-                    throw IOException("The release APK URL must use HTTPS.")
+                if (!downloadUrl.protocol.equals("https", ignoreCase = true) ||
+                    !downloadUrl.host.equals("github.com", ignoreCase = true) ||
+                    !downloadUrl.path.startsWith("/Kaizen6669/Apex-Downloader/releases/download/")
+                ) {
+                    throw IOException("The release APK URL is not an approved Apex GitHub release asset.")
+                }
+                if (asset.size <= 0L || asset.size > MAX_APEX_APK_BYTES) {
+                    throw IOException("The release APK has an invalid or excessive file size.")
                 }
 
                 val apkDirectory = File(FileUtil.getDefaultApksPath())
@@ -262,8 +268,10 @@ class UpdateUtil(var context: Context) {
                         }
                     }
 
-                    if (bytesDownloaded == 0L || (totalBytes > 0L && bytesDownloaded != totalBytes)) {
-                        throw IOException("The downloaded APK is incomplete.")
+                    if (bytesDownloaded != asset.size ||
+                        (totalBytes > 0L && bytesDownloaded != totalBytes)
+                    ) {
+                        throw IOException("The downloaded APK is incomplete or does not match the release asset size.")
                     }
                 }
 
@@ -292,6 +300,7 @@ class UpdateUtil(var context: Context) {
         }
 
     companion object {
+        private const val MAX_APEX_APK_BYTES = 512L * 1024L * 1024L
         const val RELEASES_URL = "https://api.github.com/repos/Kaizen6669/Apex-Downloader/releases"
         const val APP_LAST_CHECK_KEY = "app_last_update_check"
         const val YTDLP_LAST_CHECK_KEY = "ytdlp_last_update_check"
