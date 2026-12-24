@@ -115,6 +115,7 @@ class PoTokenWebView private constructor(
         CoroutineScope(Dispatchers.IO).launch(exceptionHandler) {
             val html = context.assets.open("po_token.html").bufferedReader().use { it.readText() }
             withContext(Dispatchers.Main) {
+                if (closed.get()) return@withContext
                 webView.loadDataWithBaseURL(
                     "https://www.youtube.com",
                     html.replaceFirst(
@@ -336,18 +337,16 @@ class PoTokenWebView private constructor(
     fun close() {
         if (!closed.compareAndSet(false, true)) return
         failAllPending(PoTokenException("PoTokenWebView was closed"))
-        with(webView) {
-            clearHistory()
-            // clears RAM cache and disk cache (globally for all WebViews)
-            clearCache(true)
-
-            // ensures that the WebView isn't doing anything when destroying it
-            loadUrl("about:blank")
-
-            onPause()
-            removeAllViews()
-            destroy()
-        }
+        // A renderer may already have died. Attempt every cleanup step independently so
+        // one failing WebView call cannot prevent destroy() from releasing the remaining resources.
+        runCatching { webView.stopLoading() }
+        runCatching { webView.clearHistory() }
+        // clears RAM cache and disk cache (globally for all WebViews)
+        runCatching { webView.clearCache(true) }
+        runCatching { webView.loadUrl("about:blank") }
+        runCatching { webView.onPause() }
+        runCatching { webView.removeAllViews() }
+        runCatching { webView.destroy() }
     }
     //endregion
 
