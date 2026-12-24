@@ -77,14 +77,7 @@ Feature availability can vary by build flavor, bundled packages, Android version
 
 ## Screenshots
 
-<div align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" width="30%" alt="Apex screenshot 1" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" width="30%" alt="Apex screenshot 2" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" width="30%" alt="Apex screenshot 3" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04.png" width="30%" alt="Apex screenshot 4" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05.png" width="30%" alt="Apex screenshot 5" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/06.png" width="30%" alt="Apex screenshot 6" />
-</div>
+The screenshots are being refreshed against the Apex-branded build. Only captures from a verified Apex release will be published here.
 
 ## Requirements
 
