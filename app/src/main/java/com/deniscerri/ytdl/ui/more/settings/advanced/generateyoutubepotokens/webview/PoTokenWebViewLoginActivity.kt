@@ -10,6 +10,7 @@ import android.os.Looper
 import android.view.MenuItem
 import android.webkit.CookieManager
 import android.webkit.WebSettings
+import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
@@ -30,6 +31,8 @@ import com.deniscerri.ytdl.database.models.CookieItem
 import com.deniscerri.ytdl.database.viewmodel.CookieViewModel
 import com.deniscerri.ytdl.ui.BaseActivity
 import com.deniscerri.ytdl.util.UiUtil
+import com.deniscerri.ytdl.util.isAllowedHttpsUrl
+import com.deniscerri.ytdl.util.isAllowedYoutubeHttpsUrl
 import com.deniscerri.ytdl.util.extractors.newpipe.potoken.NewPipePoTokenGenerator
 import com.google.accompanist.web.AccompanistWebChromeClient
 import com.google.accompanist.web.AccompanistWebViewClient
@@ -59,8 +62,15 @@ class PoTokenWebViewLoginActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.webview_potoken_activity)
 
-        val url = intent.getStringExtra("url")!!
+        val requestedUrl = intent.getStringExtra("url")
+        if (requestedUrl.isNullOrBlank() || !isAllowedYoutubeHttpsUrl(requestedUrl)) {
+            setResult(RESULT_CANCELED)
+            finish()
+            return
+        }
+        val url = requestedUrl
         var redirectUrl = intent.getStringExtra("redirect_url")
+            ?.takeIf(::isAllowedYoutubeHttpsUrl)
         val noAuth = intent.getBooleanExtra("no_auth", false)
 
         cookiesViewModel = ViewModelProvider(this)[CookieViewModel::class.java]
@@ -94,6 +104,15 @@ class PoTokenWebViewLoginActivity : BaseActivity() {
             preferences.edit().putString("genenerate_youtube_po_token_preferred_url", url).apply()
 
             webViewClient = object : AccompanistWebViewClient() {
+                override fun shouldOverrideUrlLoading(
+                    view: WebView?,
+                    request: WebResourceRequest?
+                ): Boolean {
+                    val target = request?.url?.toString() ?: return true
+                    if (!isAllowedHttpsUrl(target)) return true
+                    return super.shouldOverrideUrlLoading(view, request)
+                }
+
                 override fun onPageFinished(view: WebView, url: String?) {
                     super.onPageFinished(view, url)
                     kotlin.runCatching {
