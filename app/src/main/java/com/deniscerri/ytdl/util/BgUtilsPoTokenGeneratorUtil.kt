@@ -15,6 +15,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URI
 import java.util.concurrent.atomic.AtomicInteger
@@ -68,45 +69,89 @@ object BgUtilsPoTokenGeneratorUtil {
         stopServer(context)
 
         val serverFolder = getServerFolder(context)
-        serverFolder.listFiles()?.forEach { child ->
-            child.deleteRecursively()
-        }
+        val parent = serverFolder.parentFile
+            ?: throw IOException("Could not locate the BgUtils data directory.")
+        val stagingFolder = File(parent, "bgutils_pot.staging")
+        val backupFolder = File(parent, "bgutils_pot.backup")
+        val zipFile = File(parent, "bgutils-pot-source.zip")
+        val archiveUrl = "https://github.com/Brainicism/bgutil-ytdlp-pot-provider/archive/refs/heads/master.zip"
+        val maxArchiveBytes = 64L * 1024L * 1024L
 
         progress?.invoke("Downloading latest repository code...")
-        val zipFile = File(serverFolder, "tmp.zip")
         withContext(Dispatchers.IO) {
-            URI.create("https://github.com/Brainicism/bgutil-ytdlp-pot-provider/archive/refs/heads/master.zip")
-                .toURL().openStream()
-        }.use { input ->
-                zipFile.outputStream().use { output ->
-                    input.copyTo(output)
-                }
+            stagingFolder.deleteRecursively()
+            backupFolder.deleteRecursively()
+            if (zipFile.exists() && !zipFile.delete()) {
+                throw IOException("Could not remove the previous BgUtils source archive.")
             }
-        withContext(Dispatchers.IO) {
-            ZipFile(zipFile).use { zip ->
-                zip.entries().asSequence().forEach { entry ->
-                    // Split the zip path by '/' to strip the top-level GitHub folder name
-                    val relativePath = entry.name.substringAfter('/', "")
+            if (!stagingFolder.mkdirs()) {
+                throw IOException("Could not create a temporary BgUtils update folder.")
+            }
 
-                    // If relativePath is blank, it was the root folder itself, so skip it
-                    if (relativePath.isNotEmpty()) {
-                        val outputFile = File(serverFolder, relativePath)
+            val connection = URI.create(archiveUrl).toURL().openConnection() as HttpURLConnection
+            try {
+                connection.requestMethod = "GET"
+                connection.connectTimeout = 15_000
+                connection.readTimeout = 30_000
+                connection.instanceFollowRedirects = true
+                connection.setRequestProperty("Accept", "application/zip")
+                val responseCode = connection.responseCode
+                if (responseCode !in 200..299) {
+                    throw IOException("BgUtils source download failed with HTTP $responseCode.")
+                }
+                if (!connection.url.protocol.equals("https", ignoreCase = true)) {
+                    throw IOException("The BgUtils source download redirected to a non-HTTPS URL.")
+                }
+                val declaredLength = connection.contentLengthLong
+                if (declaredLength > maxArchiveBytes) {
+                    throw IOException("The BgUtils source archive exceeds the download size limit.")
+                }
 
-                        if (entry.isDirectory) {
-                            outputFile.mkdirs()
-                        } else {
-                            outputFile.parentFile?.mkdirs()
-                            zip.getInputStream(entry).use { input ->
-                                outputFile.outputStream().use { output ->
-                                    input.copyTo(output)
-                                }
+                connection.inputStream.use { input ->
+                    zipFile.outputStream().buffered().use { output ->
+                        val buffer = ByteArray(32 * 1024)
+                        var downloaded = 0L
+                        while (true) {
+                            val count = input.read(buffer)
+                            if (count == -1) break
+                            downloaded += count
+                            if (downloaded > maxArchiveBytes) {
+                                throw IOException("The BgUtils source archive exceeds the download size limit.")
                             }
+                            output.write(buffer, 0, count)
+                        }
+                        output.flush()
+                        if (downloaded == 0L || (declaredLength > 0L && downloaded != declaredLength)) {
+                            throw IOException("The BgUtils source archive download was incomplete.")
                         }
                     }
                 }
+
+                extractBgUtilsArchive(zipFile, stagingFolder)
+                if (!File(stagingFolder, "server").isDirectory) {
+                    throw IOException("The BgUtils source archive does not contain its server directory.")
+                }
+
+                // Keep the last working source tree until the new archive is fully downloaded and extracted.
+                if (serverFolder.exists() && !serverFolder.renameTo(backupFolder)) {
+                    throw IOException("Could not preserve the current BgUtils source folder.")
+                }
+                if (!stagingFolder.renameTo(serverFolder)) {
+                    if (backupFolder.exists()) backupFolder.renameTo(serverFolder)
+                    throw IOException("Could not activate the updated BgUtils source folder.")
+                }
+                backupFolder.deleteRecursively()
+            } catch (e: Exception) {
+                stagingFolder.deleteRecursively()
+                if (!serverFolder.exists() && backupFolder.exists()) {
+                    backupFolder.renameTo(serverFolder)
+                }
+                throw e
+            } finally {
+                connection.disconnect()
+                zipFile.delete()
             }
         }
-        zipFile.delete()
 
         progress?.invoke("Downloading yt-dlp plugin...")
         val ytdlResponse = RuntimeManager.getInstance().executePython("-m pip install -U bgutil-ytdlp-pot-provider") { _, _, line ->
