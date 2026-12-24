@@ -128,8 +128,8 @@ jobs:
           name: Apex ${{ github.ref_name }}
           token: ${{ secrets.GITHUB_TOKEN }}
           tag_name: ${{ github.ref_name }}
-          draft: false
-          prerelease: false
+          draft: true
+          prerelease: true
           generate_release_notes: true
           body: |
             ## Apex ${{ github.ref_name }}
@@ -141,6 +141,6 @@ jobs:
             Apex is an independent fork based on YTDLnis. Required upstream and third-party license notices are retained.
           files: release-apks/*.apk
           fail_on_unmatched_files: true
-          make_latest: true
+          make_latest: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
