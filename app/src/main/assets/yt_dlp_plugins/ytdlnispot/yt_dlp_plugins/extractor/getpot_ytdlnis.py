@@ -25,7 +25,7 @@ from yt_dlp.networking.exceptions import HTTPError, RequestError
 class YtdlnisPTP(PoTokenProvider):
     PROVIDER_VERSION = '1.0.0'
     PROVIDER_NAME = 'ytdlnis-webview'
-    BUG_REPORT_LOCATION = 'https://github.com/deniscerri/ytdlnis/issues'
+    BUG_REPORT_LOCATION = 'https://github.com/Kaizen6669/Apex-Downloader/issues'
 
     _SUPPORTED_CLIENTS = WEBPO_CLIENTS
     _SUPPORTED_CONTEXTS = (PoTokenContext.GVS, PoTokenContext.PLAYER, PoTokenContext.SUBS)
