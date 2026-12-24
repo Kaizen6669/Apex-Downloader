@@ -32,6 +32,45 @@ jobs:
             exit 1
           }
 
+      - name: Confirm release tag matches the app version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          gradle = Path("app/build.gradle").read_text(encoding="utf-8")
+
+          def value(name, default=None):
+              match = re.search(rf"^\\s*def {name}\\s*=\\s*([^\\s]+)", gradle, re.MULTILINE)
+              if not match:
+                  if default is not None:
+                      return default
+                  raise SystemExit(f"Missing {name} in app/build.gradle")
+              return match.group(1).strip('"'')
+
+          major = int(value("versionMajor"))
+          minor = int(value("versionMinor"))
+          patch = int(value("versionPatch"))
+          build = int(value("versionBuild", "0"))
+          beta = value("isBeta", "false").lower() == "true"
+
+          expected = f"v{major}.{minor}.{patch}"
+          if build > 0:
+              expected += f".{build}"
+          if beta:
+              expected += "-beta"
+
+          actual = os.environ["RELEASE_TAG"]
+          if actual != expected:
+              raise SystemExit(
+                  f"Release tag {actual!r} does not match Gradle version {expected!r}."
+              )
+          print(f"Release tag matches app version: {expected}")
+          PY
+
       - name: Validate release signing secrets
         env:
           APEX_KEYSTORE_BASE64: ${{ secrets.APEX_KEYSTORE_BASE64 }}
@@ -110,16 +149,62 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
           apks=(app/build/outputs/apk/github/release/*.apk)
-          if [ ${#apks[@]} -eq 0 ]; then
-            echo "No release APKs were produced."
+          if [ ${#apks[@]} -ne 5 ]; then
+            echo "Expected five release APKs (four ABIs plus universal), found ${#apks[@]}."
+            printf '%s\\n' "${apks[@]}"
             exit 1
           fi
-          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+
+          expected_version="$(python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+          gradle = Path("app/build.gradle").read_text(encoding="utf-8")
+          def value(name, default=None):
+              match = re.search(rf"^\\s*def {name}\\s*=\\s*([^\\s]+)", gradle, re.MULTILINE)
+              if not match:
+                  if default is not None: return default
+                  raise SystemExit(f"Missing {name} in app/build.gradle")
+              return match.group(1).strip('"'' )
+          result = f"{int(value('versionMajor'))}.{int(value('versionMinor'))}.{int(value('versionPatch'))}"
+          build = int(value("versionBuild", "0"))
+          if build > 0: result += f".{build}"
+          if value("isBeta", "false").lower() == "true": result += "-beta"
+          print(result)
+          PY
+          )"
+
+          build_tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          apksigner="$build_tools/apksigner"
+          aapt="$build_tools/aapt"
           test -x "$apksigner"
+          test -x "$aapt"
           mkdir -p release-apks
-          for apk in "${apks[@]}"; do
-            "$apksigner" verify --verbose --print-certs "$apk"
-            cp "$apk" release-apks/
+
+          for abi in arm64-v8a armeabi-v7a x86 x86_64 universal; do
+            found=false
+            for apk in "${apks[@]}"; do
+              case "$apk" in
+                *-"$abi"-release-github.apk)
+                  found=true
+                  package_info="$("$aapt" dump badging "$apk")"
+                  grep -Fq "package: name='com.apex.downloader'" <<< "$package_info" || {
+                    echo "Unexpected package ID in $apk."
+                    exit 1
+                  }
+                  grep -Fq "versionName='$expected_version'" <<< "$package_info" || {
+                    echo "Unexpected version in $apk; expected $expected_version."
+                    exit 1
+                  }
+                  "$apksigner" verify --verbose --print-certs "$apk"
+                  cp "$apk" release-apks/
+                  ;;
+              esac
+            done
+            if [ "$found" != true ]; then
+              echo "Missing release APK for $abi."
+              exit 1
+            fi
           done
 
       - name: Publish Apex GitHub Release
