@@ -34,7 +34,7 @@ class IconsSheetAdapter(val host: SettingHost) : RecyclerView.Adapter<IconsSheet
                 val activity = host.getHostContext()
                 ThemeUtil.updateAppIcon(activity, theme, appIcon.activityAlias)
                 activity.startActivity(
-                    Intent().setComponent(ComponentName(activity.packageName, "${ThemeUtil::class.java.packageName}.${appIcon.activityAlias}"))
+                    Intent().setComponent(ComponentName(activity.packageName, "${ThemeUtil::class.java.getPackage().name}.${appIcon.activityAlias}"))
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 )
             }

@@ -173,7 +173,7 @@ object ThemeUtil {
     fun updateAppIcon(activity: Activity, theme: String, appIconMode: String) {
         //disable old icons
         for (appIcon in availableIcons) {
-            val activityClass = "${MainActivity::class.java.packageName}." + appIcon.activityAlias
+            val activityClass = "${MainActivity::class.java.getPackage().name}." + appIcon.activityAlias
 
             // remove old icons
             activity.packageManager.setComponentEnabledSetting(
@@ -191,28 +191,28 @@ object ThemeUtil {
         when (iconMode) {
             "LightIcon" -> {
                 activity.packageManager.setComponentEnabledSetting(
-                    ComponentName(activity.packageName, "${MainActivity::class.java.packageName}.LightIcon"),
+                    ComponentName(activity.packageName, "${MainActivity::class.java.getPackage().name}.LightIcon"),
                     PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                     PackageManager.DONT_KILL_APP
                 )
             }
             "DarkIcon" -> {
                 activity.packageManager.setComponentEnabledSetting(
-                    ComponentName(activity.packageName, "${MainActivity::class.java.packageName}.DarkIcon"),
+                    ComponentName(activity.packageName, "${MainActivity::class.java.getPackage().name}.DarkIcon"),
                     PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                     PackageManager.DONT_KILL_APP
                 )
             }
             "BlueIcon" -> {
                 activity.packageManager.setComponentEnabledSetting(
-                    ComponentName(activity.packageName, "${MainActivity::class.java.packageName}.BlueIcon"),
+                    ComponentName(activity.packageName, "${MainActivity::class.java.getPackage().name}.BlueIcon"),
                     PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                     PackageManager.DONT_KILL_APP
                 )
             }
             "GreenIcon" -> {
                 activity.packageManager.setComponentEnabledSetting(
-                    ComponentName(activity.packageName, "${MainActivity::class.java.packageName}.GreenIcon"),
+                    ComponentName(activity.packageName, "${MainActivity::class.java.getPackage().name}.GreenIcon"),
                     PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                     PackageManager.DONT_KILL_APP
                 )
@@ -221,7 +221,7 @@ object ThemeUtil {
             else -> {
                 //set dynamic icon
                 activity.packageManager.setComponentEnabledSetting(
-                    ComponentName(activity.packageName, "${MainActivity::class.java.packageName}.Default"),
+                    ComponentName(activity.packageName, "${MainActivity::class.java.getPackage().name}.Default"),
                     PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                     PackageManager.DONT_KILL_APP
                 )
