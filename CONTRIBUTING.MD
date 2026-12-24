@@ -1,43 +1,62 @@
-# Preface
-Before reading, you may know what yt-dlp is and what it does. In short, it's a CLI (command-line interface) program written in Python, which lets you download audios or videos from 1000+ websites.
+# Contributing to Apex
 
-For bug reports and feature requests, please search in issues first (including the closed ones). If there're no duplicates, feel free to submit an issue with an issue template.
+Thank you for considering a contribution to Apex. Testing reports, bug fixes, documentation, and focused improvements are useful.
 
-We will probably ignore and close your issue if it's not using the existing templates or doesn't contain a sufficient description.
+## Before opening an issue
 
-For questions or any other ideas to improve, you can join or start a new discussion, talk in the Discord server or in the Telegram group.
+1. Search existing open and closed issues for the same problem.
+2. Confirm that the problem occurs on a recent Apex development build.
+3. Include your device model, Android version, Apex version, and the steps needed to reproduce the issue.
+4. Attach relevant logs or screenshots when useful. Remove cookies, access tokens, private URLs, and other personal information first.
 
-## Bug report
-When submitting a bug report, please make sure your issue contains enough information for reproducing the problem, including the options or the custom command being used, the link to the video, and other fields in the issue template if there is one. A video recording of the problem can be very helpful.
+Use the repository's issue tracker:
+https://github.com/Kaizen6669/Apex-Downloader/issues
 
-## Feature request
-YTDLnis is and will remain a simple GUI for yt-dlp, providing most of the functionality of yt-dlp as is, without modifications. Thus, we will not take requests for features that yt-dlp does not support.
+## Bug reports
 
-The app has three download modes:
+A useful report should explain:
+- What you expected to happen.
+- What actually happened.
+- Steps to reproduce the problem.
+- Whether the problem affects every URL or only a particular website.
+- Relevant download options, extractor settings, or custom command arguments.
+- A sanitized crash log when the app crashes.
 
-- <b>General mode</b>: Save as audio, download playlist, and many other options that can be used individually or combined for normal download tasks. Once the download is complete, YTDLnis will scan the files into the system media library, and store them in the download history.
-- <b>Custom command mode</b>: For advanced usage of yt-dlp, a user can create and store multiple command templates in the app, then select and use one of them directly to execute the yt-dlp command like in a terminal. In this mode, all of the GUI options and features in the general mode will be disabled.
-  Since most of the functions can be implemented in custom command mode, the "feature request" would be treated as adding a shortcut to the general mode. However, not all feature requests will be accepted and implemented in the app. Why not add an option for that?
-- <b>Terminal mode</b>: A CLI-like interface for using yt-dlp
+Do not publish authentication cookies, session headers, API keys, or private media links.
 
-## Pull request
-If you wish to contribute to the project by submitting code directly, please first leave a comment under the relevant issue or file a new issue and describe the changes you are about to make.
+## Feature requests
 
-To avoid multiple pull requests resolving the same issue, let others know you are working on it by saying so in a comment or ask the issue to be assigned to yourself.
+Describe the problem you want to solve, rather than only proposing an implementation. Explain how the feature would fit Apex's download-manager workflow and whether it depends on yt-dlp or an external service.
 
-## Building from Source
-Fork this project, import and compile it with the latest version of Android Studio Canary.
+Apex aims to provide a capable Android interface for supported media downloading and processing. Requests that depend on unsupported website behavior or capabilities unavailable in the underlying tools may not be feasible.
 
-## AI Contribution Policy
+## Pull requests
 
-Generative AI may be used for contributions as long as the contributor is fully aware of the content generated, takes full responsibility for it and ensured that no copyrighted content from third parties is included.
+1. Open or find an issue describing the change.
+2. Comment that you intend to work on it to avoid duplicated effort.
+3. Keep changes focused and explain the user-visible impact.
+4. Build the affected variant and test the change on a device or emulator where practical.
+5. Update documentation when behavior or setup changes.
+6. Include a clear summary and testing notes in the pull request.
 
-We welcome contributions assisted by AI tools, provided they follow these rules:
+Development takes place on `apex-dev`. Do not push development work directly to `main`; that branch is reserved for stable, approved changes.
 
-1. **Human-responsibility:** You are 100% responsible for the code you submit. You must understand every line of the AI-generated output.
-2. **No "Dry" Submissions:** Do not submit AI-generated code that you have not locally compiled, tested, and verified.
-3. **Disclosure:** If a significant portion of your PR (e.g., a new module or complex function) was generated by AI, please state so in the PR description.
-4. **Licensing Compliance:** Ensure that the AI tool you use does not violate our project's [LICENSE](https://github.com/deniscerri/ytdlnis/blob/main/LICENSE). You must ensure you have the right to contribute the generated code.
-5. **Succinctness:** AI tends to be verbose. Please prune any unnecessary comments or boilerplate generated by the tool before submitting.
+## Building locally
 
-**Failure to follow these guidelines may result in your Pull Request being closed without review.**
+- Use Android Studio with a Java 17 JDK.
+- Clone the repository and check out `apex-dev`.
+- Let Gradle sync, then run:
+
+```bash
+./gradlew :app:assembleGithubDebug
+```
+
+Never commit keystores, signing passwords, API keys, cookies, or local secret configuration.
+
+## AI-assisted contributions
+
+AI tools may be used as part of development, but contributors remain responsible for the submitted work. Understand and review generated code, verify it with builds and tests, disclose substantial AI assistance in the pull request, and ensure that all contributed material can legally be distributed under the project's license.
+
+## Licensing and attribution
+
+Apex is a fork of YTDLnis and is distributed under the GNU GPL v3.0. Contributions must be compatible with that license and must not remove required copyright, license, or third-party notices.
