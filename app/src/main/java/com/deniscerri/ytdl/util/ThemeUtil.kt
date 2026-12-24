@@ -165,7 +165,7 @@ object ThemeUtil {
     fun getStyledAppName(context: Context): Spanned {
         val colorPrimary = getThemeColor(context, androidx.appcompat.R.attr.colorPrimaryDark)
         val hexColor = "#%06X".format(0xFFFFFF and colorPrimary)
-        return "<span  style='color:$hexColor';>YTDL</span>nis"
+        return "<span  style='color:$hexColor';>A</span>pex"
             .parseAsHtml(HtmlCompat.FROM_HTML_MODE_COMPACT)
     }
 
@@ -173,7 +173,7 @@ object ThemeUtil {
     fun updateAppIcon(activity: Activity, theme: String, appIconMode: String) {
         //disable old icons
         for (appIcon in availableIcons) {
-            val activityClass = "com.deniscerri.ytdl." + appIcon.activityAlias
+            val activityClass = "${ThemeUtil::class.java.packageName}." + appIcon.activityAlias
 
             // remove old icons
             activity.packageManager.setComponentEnabledSetting(
@@ -191,28 +191,28 @@ object ThemeUtil {
         when (iconMode) {
             "LightIcon" -> {
                 activity.packageManager.setComponentEnabledSetting(
-                    ComponentName(activity.packageName, "com.deniscerri.ytdl.LightIcon"),
+                    ComponentName(activity.packageName, "${ThemeUtil::class.java.packageName}.LightIcon"),
                     PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                     PackageManager.DONT_KILL_APP
                 )
             }
             "DarkIcon" -> {
                 activity.packageManager.setComponentEnabledSetting(
-                    ComponentName(activity.packageName, "com.deniscerri.ytdl.DarkIcon"),
+                    ComponentName(activity.packageName, "${ThemeUtil::class.java.packageName}.DarkIcon"),
                     PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                     PackageManager.DONT_KILL_APP
                 )
             }
             "BlueIcon" -> {
                 activity.packageManager.setComponentEnabledSetting(
-                    ComponentName(activity.packageName, "com.deniscerri.ytdl.BlueIcon"),
+                    ComponentName(activity.packageName, "${ThemeUtil::class.java.packageName}.BlueIcon"),
                     PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                     PackageManager.DONT_KILL_APP
                 )
             }
             "GreenIcon" -> {
                 activity.packageManager.setComponentEnabledSetting(
-                    ComponentName(activity.packageName, "com.deniscerri.ytdl.GreenIcon"),
+                    ComponentName(activity.packageName, "${ThemeUtil::class.java.packageName}.GreenIcon"),
                     PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                     PackageManager.DONT_KILL_APP
                 )
@@ -221,7 +221,7 @@ object ThemeUtil {
             else -> {
                 //set dynamic icon
                 activity.packageManager.setComponentEnabledSetting(
-                    ComponentName(activity.packageName, "com.deniscerri.ytdl.Default"),
+                    ComponentName(activity.packageName, "${ThemeUtil::class.java.packageName}.Default"),
                     PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                     PackageManager.DONT_KILL_APP
                 )
