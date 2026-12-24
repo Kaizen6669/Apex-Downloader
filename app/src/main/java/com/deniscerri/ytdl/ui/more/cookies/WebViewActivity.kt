@@ -10,6 +10,7 @@ import android.view.MenuItem
 import android.webkit.CookieManager
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebSettings
 import android.webkit.WebStorage
 import android.webkit.WebView
@@ -176,6 +177,22 @@ open class WebViewActivity : BaseActivity() {
                                 }
                             }
                         }
+                    }
+
+                    @androidx.annotation.RequiresApi(Build.VERSION_CODES.O)
+                    override fun onRenderProcessGone(
+                        view: WebView,
+                        detail: RenderProcessGoneDetail
+                    ): Boolean {
+                        if (webView === view) webView = null
+                        view.destroy()
+                        Toast.makeText(
+                            this@WebViewActivity,
+                            R.string.errored,
+                            Toast.LENGTH_LONG
+                        ).show()
+                        finish()
+                        return true
                     }
 
                     override fun shouldOverrideUrlLoading(
