@@ -5,6 +5,7 @@ import android.content.ClipboardManager
 import android.content.Context.CLIPBOARD_SERVICE
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.os.Build
 import android.view.LayoutInflater
 import android.view.MenuItem
 import android.view.View
@@ -12,6 +13,7 @@ import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
@@ -136,6 +138,25 @@ class DownloadLogFragment : Fragment() {
         }
 
         webView.webViewClient = object : WebViewClient() {
+            @androidx.annotation.RequiresApi(Build.VERSION_CODES.O)
+            override fun onRenderProcessGone(
+                view: WebView,
+                detail: RenderProcessGoneDetail
+            ): Boolean {
+                (view.parent as? android.view.ViewGroup)?.removeView(view)
+                view.destroy()
+                isWebViewLoaded = false
+                if (isAdded) {
+                    Snackbar.make(
+                        requireView(),
+                        getString(R.string.errored),
+                        Snackbar.LENGTH_LONG
+                    ).show()
+                    mainActivity.onBackPressedDispatcher.onBackPressed()
+                }
+                return true
+            }
+
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
                 isWebViewLoaded = true
