@@ -128,7 +128,7 @@ enum class MetadataTag(
             // A trailing backslash would escape the FROM:TO separator and yt-dlp would reject the argument.
             // Escape backslashes at the parser boundary, including those introduced to protect literal colons.
             val from = " " + value.trimEnd('\\').replace("%", "%%").replace(":", "\\:")
-            return from.replace("\\", "\\\\\\\\") + ":(?s)^ (?P<$field>.+)"
+            return from.replace("\\", "\\\\") + ":(?s)^ (?P<$field>.+)"
         }
 
         private val setFieldRegexForm = Regex("""\(\?s\)\^ \(\?P<(\w+)>.+\)""")
