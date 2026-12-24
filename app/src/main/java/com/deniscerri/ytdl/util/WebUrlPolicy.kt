@@ -13,6 +13,11 @@ internal fun isAllowedHttpUrl(value: String): Boolean = runCatching {
     (scheme == "http" || scheme == "https") && !uri.host.isNullOrBlank()
 }.getOrDefault(false)
 
+internal fun isAllowedHttpsUrl(value: String): Boolean = runCatching {
+    val uri = Uri.parse(value)
+    uri.scheme.equals("https", ignoreCase = true) && !uri.host.isNullOrBlank()
+}.getOrDefault(false)
+
 /**
  * The proof-of-origin token login screen is only intended for YouTube sign-in and watch pages.
  * Redirect destinations are restricted to YouTube hosts; its page may still make normal HTTPS
