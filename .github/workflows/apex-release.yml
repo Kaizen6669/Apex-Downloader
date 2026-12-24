@@ -44,7 +44,7 @@ jobs:
           gradle = Path("app/build.gradle").read_text(encoding="utf-8")
 
           def value(name, default=None):
-              match = re.search(rf"^\\s*def {name}\\s*=\\s*([^\\s]+)", gradle, re.MULTILINE)
+              match = re.search(rf"^\s*def {name}\s*=\s*([^\s]+)", gradle, re.MULTILINE)
               if not match:
                   if default is not None:
                       return default
@@ -151,7 +151,7 @@ jobs:
           apks=(app/build/outputs/apk/github/release/*.apk)
           if [ ${#apks[@]} -ne 5 ]; then
             echo "Expected five release APKs (four ABIs plus universal), found ${#apks[@]}."
-            printf '%s\\n' "${apks[@]}"
+            printf '%s\n' "${apks[@]}"
             exit 1
           fi
 
@@ -161,11 +161,11 @@ jobs:
           from pathlib import Path
           gradle = Path("app/build.gradle").read_text(encoding="utf-8")
           def value(name, default=None):
-              match = re.search(rf"^\\s*def {name}\\s*=\\s*([^\\s]+)", gradle, re.MULTILINE)
+              match = re.search(rf"^\s*def {name}\s*=\s*([^\s]+)", gradle, re.MULTILINE)
               if not match:
                   if default is not None: return default
                   raise SystemExit(f"Missing {name} in app/build.gradle")
-              return match.group(1).strip('"'' )
+              return match.group(1).strip("\"'")
           result = f"{int(value('versionMajor'))}.{int(value('versionMinor'))}.{int(value('versionPatch'))}"
           build = int(value("versionBuild", "0"))
           if build > 0: result += f".{build}"
