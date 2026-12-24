@@ -91,7 +91,7 @@ jobs:
               "signingConfig.keyPassword": os.environ["APEX_KEY_PASSWORD"],
           }
           Path("keystore.properties").write_text(
-              "".join(f"{key}={escape(value)}\\n" for key, value in values.items()),
+              "".join(f"{key}={escape(value)}\n" for key, value in values.items()),
               encoding="utf-8",
           )
           PY
