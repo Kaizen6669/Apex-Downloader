@@ -47,18 +47,24 @@ class TerminalActivity : BaseActivity() {
         val action = intent.action
         val type = intent.type
         Log.e(TAG, "$action $type")
-        var text : String? = null
+        var text: String? = null
+        var shareIsFile = false
         if (action == Intent.ACTION_SEND && type != null) {
             Log.e(TAG, action)
-            text = if (intent.getStringExtra(Intent.EXTRA_TEXT) == null){
-                val uri = if (Build.VERSION.SDK_INT >= 33){
+            val sharedText = intent.getStringExtra(Intent.EXTRA_TEXT)
+            if (sharedText != null) {
+                text = sharedText
+            } else {
+                val uri = if (Build.VERSION.SDK_INT >= 33) {
                     intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
-                }else{
-                    intent.getParcelableExtra(Intent.EXTRA_STREAM)
+                } else {
+                    @Suppress("DEPRECATION")
+                    intent.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri
                 }
-                "-a \"${FileUtil.formatPath(uri?.path ?: "")}\""
-            }else{
-                intent.getStringExtra(Intent.EXTRA_TEXT)
+                if (uri?.scheme == "content") {
+                    text = FileUtil.formatPath(uri.path ?: "")
+                    shareIsFile = true
+                }
             }
         }
         navHostFragment = supportFragmentManager.findFragmentById(R.id.frame_layout) as NavHostFragment
@@ -70,14 +76,22 @@ class TerminalActivity : BaseActivity() {
                     if (isBound) {
                         val bundle = Bundle()
                         val count = terminalViewModel.sessionBinder?.getService()?.sessionList?.keys?.count() ?: 0
-                        if (count == 0){
+                        if (count == 0) {
                             bundle.putString("share", text ?: "")
+                            bundle.putBoolean("share_is_file", shareIsFile)
                             graph.setStartDestination(R.id.terminalFragment)
-                            graph.findNode(graph.startDestinationId)?.addArgument("share", NavArgument.Builder()
-                                .setType(NavType.StringType)
-                                .setDefaultValue(text ?: "")
-                                .build()
-                            )
+                            graph.findNode(graph.startDestinationId)?.apply {
+                                addArgument("share", NavArgument.Builder()
+                                    .setType(NavType.StringType)
+                                    .setDefaultValue(text ?: "")
+                                    .build()
+                                )
+                                addArgument("share_is_file", NavArgument.Builder()
+                                    .setType(NavType.BoolType)
+                                    .setDefaultValue(false)
+                                    .build()
+                                )
+                            }
                         }
                         navHostFragment.navController.setGraph(graph, bundle)
                     }
