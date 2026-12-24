@@ -248,6 +248,14 @@ class UpdateUtil(var context: Context) {
 
                 var bytesDownloaded = 0L
                 sharedClient.newCall(request).execute().use { response ->
+                    val finalUrl = response.request.url
+                    val finalHost = finalUrl.host
+                    if (!finalUrl.isHttps ||
+                        (!finalHost.equals("github.com", ignoreCase = true) &&
+                            !finalHost.endsWith(".githubusercontent.com", ignoreCase = true))
+                    ) {
+                        throw IOException("The Apex APK download redirected to an untrusted host.")
+                    }
                     if (!response.isSuccessful) {
                         val detail = response.body.string().take(500)
                         val message = detail.ifBlank { "APK download failed with HTTP " + response.code + "." }
