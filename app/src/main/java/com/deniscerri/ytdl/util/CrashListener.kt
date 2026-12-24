@@ -21,7 +21,7 @@ class CrashListener(private val context: Context) : Thread.UncaughtExceptionHand
             runBlocking(Dispatchers.IO) {
                 withTimeout(CRASH_LOG_TIMEOUT_MS) {
                     createLog(
-                        "\${throwable.message}\n\n\${throwable.stackTrace.joinToString("\n")}"
+                        "${throwable.message}\n\n${throwable.stackTrace.joinToString("\n")}"
                     )
                 }
             }
