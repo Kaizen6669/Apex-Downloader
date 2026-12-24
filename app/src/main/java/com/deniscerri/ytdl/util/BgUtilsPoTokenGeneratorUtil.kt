@@ -98,8 +98,13 @@ object BgUtilsPoTokenGeneratorUtil {
                 if (responseCode !in 200..299) {
                     throw IOException("BgUtils source download failed with HTTP $responseCode.")
                 }
-                if (!connection.url.protocol.equals("https", ignoreCase = true)) {
-                    throw IOException("The BgUtils source download redirected to a non-HTTPS URL.")
+                val finalUrl = connection.url
+                val finalHost = finalUrl.host
+                if (!finalUrl.protocol.equals("https", ignoreCase = true) ||
+                    (!finalHost.equals("github.com", ignoreCase = true) &&
+                        !finalHost.equals("codeload.github.com", ignoreCase = true))
+                ) {
+                    throw IOException("The BgUtils source download redirected to an untrusted URL.")
                 }
                 val declaredLength = connection.contentLengthLong
                 if (declaredLength > maxArchiveBytes) {
