@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - apex-dev
+      - cleanup/dead-code
   pull_request:
     branches:
       - apex-dev
+      - cleanup/dead-code
   workflow_dispatch:
 
 permissions:
@@ -18,9 +20,9 @@ concurrency:
 
 jobs:
   build-debug:
-    name: Build Apex GitHub debug APKs
+    name: Build and verify Apex GitHub variants
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Check out Apex
@@ -47,8 +49,17 @@ jobs:
       - name: Prepare local Gradle properties
         run: touch local.properties
 
-      - name: Build Apex debug APKs
+      - name: Resolve GitHub debug runtime dependencies
+        run: bash ./gradlew --no-daemon :app:dependencies --configuration githubDebugRuntimeClasspath
+
+      - name: Compile and package Apex debug APKs
         run: bash ./gradlew --no-daemon :app:assembleGithubDebug
+
+      - name: Run Apex debug lint
+        run: bash ./gradlew --no-daemon :app:lintGithubDebug
+
+      - name: Run Apex debug unit tests
+        run: bash ./gradlew --no-daemon :app:testGithubDebugUnitTest
 
       # Compile and shrink the release variant with the local debug key in CI.
       # Official tagged releases use the permanent Apex keystore in apex-release.yml.
