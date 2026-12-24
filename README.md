@@ -1,213 +1,148 @@
-<h1 align="center">
-	<img src="fastlane/metadata/android/en-US/images/icon.png" width="25%" /> <br>
-	YTDLnis
-</h1>
+<div align="center">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" width="128" alt="Apex app icon" />
+  <h1>Apex</h1>
+  <p><strong>Your downloads. Your control.</strong></p>
+  <p>An open-source Android video and audio downloader powered by yt-dlp.</p>
+  <p>
+    <a href="https://github.com/Kaizen6669/Apex-Downloader/actions/workflows/apex-android-ci.yml"><img src="https://github.com/Kaizen6669/Apex-Downloader/actions/workflows/apex-android-ci.yml/badge.svg?branch=apex-dev" alt="Android CI" /></a>
+    <a href="https://github.com/Kaizen6669/Apex-Downloader/releases"><img src="https://img.shields.io/github/v/release/Kaizen6669/Apex-Downloader?label=release" alt="Latest release" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="GPL-3.0 license" /></a>
+  </p>
+  <p>
+    <a href="https://github.com/Kaizen6669/Apex-Downloader/actions">Builds</a> ·
+    <a href="https://github.com/Kaizen6669/Apex-Downloader/issues">Issues</a> ·
+    <a href="https://github.com/Kaizen6669/Apex-Downloader/discussions">Discussions</a>
+  </p>
+</div>
+
+---
+
+## About Apex
+
+Apex is an Android download manager for saving online video and audio through yt-dlp. It combines a straightforward download interface with queue management, media processing tools, and advanced controls for users who want them.
+
+Apex is currently in active development. Builds published by the CI workflow are development builds and may contain bugs. A successful build does not mean that every feature has been tested on every device.
+
+## Download
+
+**Development builds:** open [Apex Actions](https://github.com/Kaizen6669/Apex-Downloader/actions/workflows/apex-android-ci.yml), select the latest successful run on the `apex-dev` branch, and download the APK artifact for your device.
+
+Choose the APK that matches your device:
+
+| APK | Intended devices |
+| --- | --- |
+| `arm64-v8a` | Most modern 64-bit Android phones |
+| `armeabi-v7a` | Older 32-bit ARM devices |
+| `x86_64` | 64-bit x86 devices and some emulators |
+| `x86` | 32-bit x86 devices and some emulators |
+| `universal` | Combined compatibility build; larger download |
+
+For most modern Android phones, choose **arm64-v8a**. Install APKs only from this repository's Actions or Releases pages. Android may display a sideloading warning because development builds are not distributed through Google Play.
+
+There is no stable public release yet. Release downloads will be published on the [Apex Releases page](https://github.com/Kaizen6669/Apex-Downloader/releases) when they are ready.
+
+## Features
+
+### Download management
+- Download audio, video, playlists, and supported media from websites handled by yt-dlp.
+- Paste or share a URL into Apex to start a download.
+- Use quick download, bulk download, and text-file URL input.
+- Queue multiple jobs, schedule downloads, and control concurrent downloads.
+- Pause, resume, retry, search, and review download history.
+- Monitor selected channels and playlists for new content with source observation.
+
+### Media tools
+- Trim videos using timestamps or chapters.
+- Crop videos and split media by chapters.
+- Embed subtitles, metadata, chapters, and thumbnails.
+- Burn subtitles into video files.
+- Edit audio and video metadata.
+- Use filename templates and organize output into folders.
+
+### Advanced controls
+- Run custom yt-dlp commands using saved command templates.
+- Use the built-in terminal and bundled command-line tools.
+- Import browser cookies for sites where you are authorized to access the content.
+- Configure extractor options, YouTube PO-token providers, and yt-dlp update channels.
+- Use Python, FFmpeg, and supported JavaScript runtimes for extraction and processing tasks.
+- Integrate with Android intents and automation apps.
+
+### App experience
+- Material You interface with theme and navigation customization.
+- Incognito mode and download logs.
+- Backup and restore app data.
+- Manage temporary files and downloaded content.
+
+Feature availability can vary by build flavor, bundled packages, Android version, and the target website.
+
+## Screenshots
 
 <div align="center">
-	English
-	&nbsp;&nbsp;| &nbsp;&nbsp;
-	<a href="https://github.com/deniscerri/ytdlnis/blob/main/docs/README-sq.md">Shqip</a>
-	&nbsp;&nbsp;| &nbsp;&nbsp;
-	<a href="https://github.com/deniscerri/ytdlnis/blob/main/docs/README-az.md">Azərbaycanca</a>
-	&nbsp;&nbsp;| &nbsp;&nbsp;
-	<a href="https://github.com/deniscerri/ytdlnis/blob/main/docs/README-tr.md">Türkçe</a>
-	&nbsp;&nbsp;| &nbsp;&nbsp;
-	<a href="https://github.com/deniscerri/ytdlnis/blob/main/docs/README-id.md">Indonesia</a>
-	&nbsp;&nbsp;| &nbsp;&nbsp;
-	<a href="https://github.com/deniscerri/ytdlnis/blob/main/docs/README-pt.md">Português</a>
-	&nbsp;&nbsp;| &nbsp;&nbsp;
-	<a href="https://github.com/deniscerri/ytdlnis/blob/main/docs/README-es.md">Español</a>
-	&nbsp;&nbsp;| &nbsp;&nbsp;
-	<a href="https://github.com/deniscerri/ytdlnis/blob/main/docs/README-ja.md">Japanese</a>
-	&nbsp;&nbsp;| &nbsp;&nbsp;
-	<a href="https://github.com/deniscerri/ytdlnis/blob/main/docs/README-zh_CN.md">简体中文</a>
-	&nbsp;&nbsp;| &nbsp;&nbsp;
-	<a href="https://github.com/deniscerri/ytdlnis/blob/main/docs/README-ro.md">Română</a>
-	&nbsp;&nbsp;| &nbsp;&nbsp;
-	<a href="https://github.com/deniscerri/ytdlnis/blob/main/docs/README-ar.md">العربية</a>
-	&nbsp;&nbsp;| &nbsp;&nbsp;
-	<a href="https://github.com/deniscerri/ytdlnis/blob/main/docs/README-ru.md">Русский</a>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" width="30%" alt="Apex screenshot 1" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" width="30%" alt="Apex screenshot 2" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" width="30%" alt="Apex screenshot 3" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04.png" width="30%" alt="Apex screenshot 4" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05.png" width="30%" alt="Apex screenshot 5" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/06.png" width="30%" alt="Apex screenshot 6" />
 </div>
 
-<h3 align="center">
-	YTDLnis is a free and open source video/audio downloader using yt-dlp for Android 7.0 and above.
-</h3>
-<h4 align="center">
-	Created by Denis Çerri
-</h4>
+## Requirements
 
-<div align="center">
+- Android 7.0 (API 24) or newer.
+- Internet access for supported online services.
+- Additional storage space for downloaded media and optional processing packages.
 
-[![GitHub Releases](https://custom-icon-badges.herokuapp.com/badge/Download-blue?style=for-the-badge&logo=download&logoColor=white)](https://github.com/deniscerri/ytdlnis/releases/latest)
-[![F-Droid](https://custom-icon-badges.herokuapp.com/badge/FDroid-violet?style=for-the-badge&logo=download&logoColor=white)](https://f-droid.org/en/packages/com.deniscerri.ytdl)
-[![IzzyOnDroid repository](https://custom-icon-badges.herokuapp.com/badge/IzzyOnDroid%20Repo-red?style=for-the-badge&logo=download&logoColor=white)](https://apt.izzysoft.de/packages/com.deniscerri.ytdl)
-[![Uptodown](https://custom-icon-badges.herokuapp.com/badge/UpToDown-green?style=for-the-badge&logo=download&logoColor=white)](https://ytdlnis.en.uptodown.com/android/download)
+## Build from source
 
-![CI](https://github.com/deniscerri/ytdlnis/actions/workflows/android.yml/badge.svg?branch=main&event=pull)
-[![Preview release](https://img.shields.io/github/release/deniscerri/ytdlnis.svg?maxAge=3600&include_prereleases&label=preview)](https://github.com/deniscerri/ytdlnis/releases) 
-[![Downloads](https://img.shields.io/github/downloads/deniscerri/ytdlnis/total?style=flat-square)](https://github.com/deniscerri/ytdlnis/releases) 
-[![Translation status](https://hosted.weblate.org/widgets/ytdlnis/-/svg-badge.svg)](https://hosted.weblate.org/engage/ytdlnis/?utm_source=widget) 
-[![community](https://img.shields.io/badge/Discord-YTDLnis-blueviolet?style=flat-square&logo=discord)](https://discord.gg/WW3KYWxAPm) 
-[![community](https://img.shields.io/badge/Telegram-YTDLnis-blue?style=flat-square&logo=telegram)](https://t.me/ytdlnis)
-[![community](https://img.shields.io/badge/Telegram-Updates-red?style=flat-square&logo=telegram)](https://t.me/ytdlnis_updates)
-[![website](https://img.shields.io/badge/Website-orange?style=flat-square&logo=youtube)](https://ytdlnis.org)
-![GitHub Sponsor](https://img.shields.io/github/sponsors/deniscerri?label=Sponsor&logo=GitHub)
+Apex is an Android Studio/Gradle project.
 
-### Only the links above are the only trusted sources of YTDLnis. Everything else is not related to me.
+1. Install Android Studio and a Java 17 JDK.
+2. Clone this repository:
+   ```bash
+   git clone https://github.com/Kaizen6669/Apex-Downloader.git
+   cd Apex-Downloader
+   ```
+3. Check out the development branch:
+   ```bash
+   git checkout apex-dev
+   ```
+4. Open the project in Android Studio and allow Gradle to sync.
+5. Build the GitHub debug APK:
+   ```bash
+   ./gradlew :app:assembleGithubDebug
+   ```
 
-</div>
+The generated APKs are written under `app/build/outputs/apk/`. ABI-specific APKs are generated by the configured Gradle splits.
 
-## 💡 Features
+Do not commit signing keys, passwords, API tokens, or local configuration files. Release signing must use a private Apex signing key supplied through secure build configuration.
 
-### ⬇️ Downloading
-- Download audio, video or run custom yt-dlp commands on [1000+ websites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
-- Share a link to the app and download straight from the bottom card, no need to open the app
-- Quick download mode to start instantly without waiting for data to load, plus an optional share menu entry that downloads right away
-- Playlists and bulk downloads: edit every item separately or bulk edit type, format, path and filename template for all of them, sort by author, duration, title or date
-- Feed a `.txt` file of links, playlists or search queries and the app processes them all
-- Queue, schedule by date and time, and run multiple downloads at the same time, then search through what's queued
-- Pause / resume, re-download failed or cancelled items with swipe gestures
-- Observe sources: watch playlists and channels and automatically download new uploads, with optional sync
-- Duplicate checking, failed data fetches are saved so you can retry them later
-- Uploads to cloud providers (e.g. Nextcloud) when your download path is an external storage provider
-- Android 16 live notifications for every running download
-- Recently used download folders are remembered for quick access
+## Project identity
 
-### ✂️ Editing your files
-- Cut videos by timestamps or chapters with unlimited cuts, and optionally merge the cuts into one file
-- Crop videos right from the download card
-- Split items into separate files by chapters
-- Remove or mark SponsorBlock segments as chapters
-- Embed subtitles, metadata, chapters and thumbnails
-- Full metadata editor for audio and video: title, artist, album, album artist, track, disc, genre, composer and more, with autofill or the option to leave any tag out
-- Replace clickbait YouTube titles with community titles from [DeArrow](https://dearrow.ajay.app)
-- Burn subtitles into the video
-- Search lyrics from lrc.red, YouTube Music, KuGou, LRCLIB, Musixmatch and NetEase as plain, line-by-line or word-by-word synced, preview and adjust their timing, then embed them or save them as `.lrc`
-- Compatible mode to re-encode into widely supported formats
-- Filename templates with live preview, or simple subfolders by playlist, website or download type
+| Property | Value |
+| --- | --- |
+| App name | Apex |
+| Android application ID | `com.apex.downloader` |
+| Minimum Android version | Android 7.0 (API 24) |
+| License | GNU GPL v3.0 |
 
-### 🧑‍💻 For power users
-- Full terminal with bash, where yt-dlp, Python, pip, FFmpeg and the other bundled tools are ready to use
-- Command templates with syntax highlighting that you can back up and share. `--exec` commands can call the bundled tools (ffmpeg, python...) by name
-- Cookies support: log in through the built-in browser and download private or premium content
-- Generate YouTube PO tokens automatically with the built-in BGUtils or NewPipe WebView providers
-- Choose NewPipe or yt-dlp as the data fetching extractor
-- Python with curl-cffi bundled, plus JS runtimes (QuickJS, Deno, NodeJS) for website challenges
-- Custom yt-dlp sources and automatic yt-dlp updates
-- Stable, beta and nightly app update channels, with optional background checks for app, package and yt-dlp updates
-- Install app and package updates with the system installer, Shizuku or an installer app of your choice
-- Intents for automation with apps like Tasker
+## Privacy and security
 
-### 🎨 App
-- Material 3 Expressive design with Material You theming and a customizable bottom navigation
-- Incognito mode so no history or logs are saved
-- Download logs, search history and a detailed download history with different card layouts
-- Drag to select multiple items in lists
-- Open results in an external video player
-- Backup and restore almost everything, right from the welcome screen too, where you can also pick the app language
-- Files manager to clear caches and leftovers
+Apex does not include usage analytics, advertising trackers, or user profiling. App data such as history, logs, settings, and backups is stored locally for the relevant features. Network requests are made to media websites and services required by enabled features.
 
-## 🧩 Plugin Support
+Read the [Apex Security and Privacy Policy](SECURITY.md). Report security issues through the [Apex issue tracker](https://github.com/Kaizen6669/Apex-Downloader/issues).
 
-YTDLnis orchestrates plugins so users can freely upgrade and downgrade components such as:
-- Python
-- JS Runtimes (NodeJS, Deno)
-- FFmpeg
-- Aria2c
+## Contributing
 
-By default the app uses the newer of the bundled and downloaded version of each package.
-You can install ytdlnis packages from this repository [ytdlnis-packages](https://github.com/deniscerri/ytdlnis-packages/) or through the updating section in the application.
-<br>For more information refer to the repo's README.
+Bug reports, testing feedback, documentation improvements, and code contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.MD) before opening an issue or pull request.
 
-## 📲 Screenshots
+Please include your device model, Android version, Apex version, relevant logs, and clear reproduction steps when reporting a problem. Remove private URLs, cookies, tokens, and personal data from logs before sharing them.
 
-<div>
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04.png" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05.png" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/06.png" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/07.png" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/08.png" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/09.png" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/10.png" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/11.png" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/12.png" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/13.png" width="90%" />
-</div>
+## Credits and upstream notices
 
-## 💬 Contact
+Apex is an independent fork based on [YTDLnis](https://github.com/deniscerri/ytdlnis), created by Denis Çerri. The project builds on that work and on yt-dlp, Android libraries, and other open-source components.
 
-Join our [Discord](https://discord.gg/WW3KYWxAPm) or [Telegram channel](https://t.me/ytdlnis) for announcements, discussion and releases.
+Apex is not the official YTDLnis project and is not affiliated with its original maintainers. Existing copyright notices and license obligations are retained. See [LICENSE](LICENSE) and the notices included with the source and third-party components.
 
-## 😇 Contributing
+## License
 
-Please read the [contributing](CONTRIBUTING.MD) section if you would like to contribute.
-
-## 📝 Help translate on Weblate
-<a href="https://hosted.weblate.org/engage/ytdlnis/">
-<img src="https://hosted.weblate.org/widgets/ytdlnis/-/strings/open-graph.png" alt="Translation status" />
-</a>
-
-
-<a href="https://hosted.weblate.org/engage/ytdlnis/">
-<img src="https://hosted.weblate.org/widgets/ytdlnis/-/multi-auto.svg" alt="Translation status" />
-</a>
-
-## 🔑 Connect with third-party apps using the package name
-
-The app's package name is "com.deniscerri.ytdl".
-
-## 🔍 Verify application signature
-
-The app should contain the signature below. The github workflow action uses it, and the releases are based on it to make it a reproducible build.
-If the signature is different, your third party distributor has modified the application. Please use the app with the original signature.
-```
-Signer #1 certificate DN: CN=Denis Cerri, OU=Personal, O=Personal, L=Albania, ST=Albania, C=AL
-Signer #1 certificate SHA-256 digest: 263645cb5272eb290759fe1f59149ae24df6ce171e9f6666eead981d3fc64c95
-Signer #1 certificate SHA-1 digest: 2fec9c2fcef68d29a60857e185c795fec5f56fb6
-Signer #1 certificate MD5 digest: 429d0c6315d2f99650f66cc44cf5a794
-```
-
-
-## 🤖 Connect with third-party apps using intents
-
-You can use intents to push commands to the app to run downloads without user interaction.
-Accepted variables:
-
-<b>TYPE</b> -> it can be: audio,video,command <br/>
-<b>BACKGROUND</b> -> it can be: true,false. If its true the app won't show the download card no matter what and run the download in the background <br/>
-
-### An example of downloading an audio item in the background with Tasker
-1. Create Send Intent task
-2. Action: android.intent.action.SEND
-3. Cat: Default
-4. Mime Type: text/*
-5. Extra: android.intent.extra.TEXT:url (instead of "url" write the URL of the video you want to download)
-6. Extra: TYPE:audio
-7. Extra: BACKGROUND:true
-
-## 📄 License
-
-[GNU GPL v3.0](https://github.com/deniscerri/ytdlnis/blob/main/LICENSE)
-
-Except for the source code licensed under the GPLv3 license, all other parties are prohibited from using the "YTDLnis" name as a downloader app, and the same is true for its derivatives. Derivatives include but are not limited to forks and unofficial builds.
-
-## 😁 Donate
-
-
-[<img src="https://raw.githubusercontent.com/WSTxda/WSTxda/main/images/BMC.svg"
-alt='Donate with BMC'
-height="80">](https://www.buymeacoffee.com/deniscerri)
-
-## 🙏 Thanks
-
-- [decipher3114](https://github.com/decipher3114) for the app's icon
-- [dvd](https://github.com/yausername/dvd) for being an example youtubedl-android implementation
-- [seal](https://github.com/JunkFood02/Seal) for certain design elements and features I wanted to have in this app when I started developing it
-- [youtubedl-android](https://github.com/yausername/youtubedl-android) for porting yt-dlp to Android
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) and its contributors for making this tool possible. Without it this app wouldn't exist
-
-
-and to a lot of other people, such as contributors.
+Apex is distributed under the [GNU General Public License v3.0](LICENSE). If you distribute modified versions, comply with the license terms, including providing the corresponding source code and preserving required notices.
