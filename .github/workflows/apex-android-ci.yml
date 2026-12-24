@@ -50,6 +50,11 @@ jobs:
       - name: Build Apex debug APKs
         run: bash ./gradlew --no-daemon :app:assembleGithubDebug
 
+      # Compile and shrink the release variant with the local debug key in CI.
+      # Official tagged releases use the permanent Apex keystore in apex-release.yml.
+      - name: Validate optimized release variant
+        run: bash ./gradlew --no-daemon :app:assembleGithubRelease
+
       # Keep each architecture in its own artifact so users only download what they need.
       - name: Upload ARM64 APK
         uses: actions/upload-artifact@v4
