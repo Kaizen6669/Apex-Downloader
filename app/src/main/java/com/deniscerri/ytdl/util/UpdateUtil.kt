@@ -18,11 +18,30 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import okhttp3.Request
 import java.io.File
+import java.io.IOException
+import java.util.zip.ZipFile
 import java.io.InputStreamReader
 import java.net.HttpURLConnection
 import java.net.URL
 import kotlin.coroutines.cancellation.CancellationException
 
+
+internal fun selectApexReleaseApkAsset(
+    assets: List<com.deniscerri.ytdl.database.models.GithubReleaseAsset>,
+    supportedAbis: Array<String>
+): com.deniscerri.ytdl.database.models.GithubReleaseAsset? {
+    val githubApks = assets.filter { asset ->
+        asset.name.endsWith(".apk", ignoreCase = true) &&
+            !asset.name.contains("fdroid", ignoreCase = true) &&
+            !asset.name.contains("izzy", ignoreCase = true)
+    }
+
+    supportedAbis.firstNotNullOfOrNull { abi ->
+        githubApks.firstOrNull { it.name.contains("-$abi-", ignoreCase = true) }
+    }?.let { return it }
+
+    return githubApks.firstOrNull { it.name.contains("-universal-", ignoreCase = true) }
+}
 
 class UpdateUtil(var context: Context) {
     private val tag = "UpdateUtil"
@@ -175,55 +194,102 @@ class UpdateUtil(var context: Context) {
         }
 
     @SuppressLint("Range", "UnspecifiedRegisterReceiverFlag")
-    suspend fun downloadReleaseApk(release: GithubRelease, onProgress: (Long) -> Unit) : Result<File> {
-        return withContext(Dispatchers.IO) {
+    suspend fun downloadReleaseApk(release: GithubRelease, onProgress: (Long) -> Unit): Result<File> =
+        withContext(Dispatchers.IO) {
+            var partialApk: File? = null
             try {
-                val releaseVersion = release.assets.firstOrNull {
-                    it.name.contains(Build.SUPPORTED_ABIS[0])
-                    && !it.name.contains("fdroid")
-                    && !it.name.contains("izzy")
-                }!!
-                File(FileUtil.getDefaultApksPath()).mkdirs()
-                val tempApk = File(FileUtil.getDefaultApksPath(), "${releaseVersion.browser_download_url.split("/").last()}")
+                val asset = selectApexReleaseApkAsset(release.assets, Build.SUPPORTED_ABIS)
+                    ?: throw IOException("No compatible Apex APK was found for this device.")
 
-                //download
-                val request = Request.Builder()
-                    .url(releaseVersion.browser_download_url)
-                    .build()
-
-                val response = sharedClient.newCall(request).execute()
-                if (!response.isSuccessful) {
-                    return@withContext Result.failure(Throwable(response.body.string()))
+                val fileName = asset.name
+                if (!fileName.endsWith(".apk", ignoreCase = true) ||
+                    fileName != File(fileName).name ||
+                    fileName.contains('\\')
+                ) {
+                    throw IOException("The release contains an invalid APK filename.")
                 }
 
-                val body = response.body
-                val totalBytes = body.contentLength()
+                val downloadUrl = URL(asset.browser_download_url)
+                if (!downloadUrl.protocol.equals("https", ignoreCase = true)) {
+                    throw IOException("The release APK URL must use HTTPS.")
+                }
+
+                val apkDirectory = File(FileUtil.getDefaultApksPath())
+                if ((!apkDirectory.exists() && !apkDirectory.mkdirs()) || !apkDirectory.isDirectory) {
+                    throw IOException("Could not create the Apex APK download folder.")
+                }
+
+                val destination = File(apkDirectory, fileName)
+                val downloadFile = File(apkDirectory, ".$fileName.download")
+                partialApk = downloadFile
+                if (downloadFile.exists() && !downloadFile.delete()) {
+                    throw IOException("Could not remove an incomplete previous APK download.")
+                }
+
+                val request = Request.Builder()
+                    .url(downloadUrl.toString())
+                    .header("Accept", "application/octet-stream")
+                    .build()
+
                 var bytesDownloaded = 0L
+                sharedClient.newCall(request).execute().use { response ->
+                    if (!response.isSuccessful) {
+                        val detail = response.body.string().take(500)
+                        val message = detail.ifBlank { "APK download failed with HTTP " + response.code + "." }
+                        throw IOException(message)
+                    }
 
-                body.byteStream().use { inputStream ->
-                    tempApk.outputStream().use { outputStream ->
-                        val buffer = ByteArray(8192) // 8KB buffer
-                        var bytesRead: Int
+                    val body = response.body
+                    val totalBytes = body.contentLength()
+                    body.byteStream().use { inputStream ->
+                        downloadFile.outputStream().buffered().use { outputStream ->
+                            val buffer = ByteArray(64 * 1024)
+                            while (true) {
+                                val bytesRead = inputStream.read(buffer)
+                                if (bytesRead == -1) break
+                                if (!isActive) throw CancellationException("APK download cancelled.")
 
-                        while (inputStream.read(buffer).also { bytesRead = it } != -1) {
-                            if (!isActive) throw CancellationException("Download cancelled by user")
-
-                            outputStream.write(buffer, 0, bytesRead)
-                            bytesDownloaded += bytesRead
-
-                            // Calculate percentage
-                            val progress = ((bytesDownloaded * 100) / totalBytes)
-                            onProgress(progress)
+                                outputStream.write(buffer, 0, bytesRead)
+                                bytesDownloaded += bytesRead
+                                if (totalBytes > 0L) {
+                                    onProgress(((bytesDownloaded * 100L) / totalBytes).coerceIn(0L, 99L))
+                                } else {
+                                    // Some release/CDN responses do not provide Content-Length.
+                                    onProgress(0L)
+                                }
+                            }
+                            outputStream.flush()
                         }
+                    }
+
+                    if (bytesDownloaded == 0L || (totalBytes > 0L && bytesDownloaded != totalBytes)) {
+                        throw IOException("The downloaded APK is incomplete.")
                     }
                 }
 
-                Result.success(tempApk)
+                ZipFile(downloadFile).use { apk ->
+                    if (apk.getEntry("AndroidManifest.xml") == null) {
+                        throw IOException("The downloaded file is not a valid Android APK.")
+                    }
+                }
+
+                if (destination.exists() && !destination.delete()) {
+                    throw IOException("Could not replace the previous APK file.")
+                }
+                if (!downloadFile.renameTo(destination)) {
+                    throw IOException("Could not finalize the downloaded APK.")
+                }
+                partialApk = null
+                onProgress(100L)
+                Result.success(destination)
+            } catch (e: CancellationException) {
+                partialApk?.delete()
+                throw e
             } catch (e: Exception) {
+                partialApk?.delete()
                 Result.failure(e)
             }
         }
-    }
 
     companion object {
         const val RELEASES_URL = "https://api.github.com/repos/Kaizen6669/Apex-Downloader/releases"
