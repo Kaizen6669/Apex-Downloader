@@ -5,16 +5,15 @@ import org.junit.Test
 
 class TerminalShellUtilTest {
     @Test
-    fun escapesDoubleQuotesCommandSubstitutionVariablesAndBackslashes() {
-        val input = "url\"; \$(touch /tmp/apex-pwned) \u0060id\u0060 \$HOME \\\\ tail"
-        val expected = "url\\\"; \\\$(touch /tmp/apex-pwned) \\\u0060id\\\u0060 \\\$HOME \\\\\\\\ tail"
-
-        assertEquals(expected, escapeForDoubleQuotedShellArgument(input))
+    fun wrapsInputAsOneLiteralShellArgument() {
+        assertEquals("'plain'", quoteShellArgument("plain"))
+        assertEquals("''", quoteShellArgument(""))
+        assertEquals("'url with spaces; \$(id); \$HOME'", quoteShellArgument("url with spaces; \$(id); \$HOME"))
+        assertEquals("'path\\file'", quoteShellArgument("path\\file"))
     }
 
     @Test
-    fun leavesOrdinaryUrlTextUnchanged() {
-        val url = "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
-        assertEquals(url, escapeForDoubleQuotedShellArgument(url))
+    fun escapesEmbeddedSingleQuotes() {
+        assertEquals("'O'\\''Reilly'", quoteShellArgument("O'Reilly"))
     }
 }
