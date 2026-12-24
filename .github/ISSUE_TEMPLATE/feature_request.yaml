@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to make us better!
+        Thanks for helping improve Apex!
 
   - type: textarea
     id: description
