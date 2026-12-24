@@ -39,7 +39,7 @@ Choose the APK that matches your device:
 
 For most modern Android phones, choose **arm64-v8a**. Install APKs only from this repository's Actions or Releases pages. Android may display a sideloading warning because development builds are not distributed through Google Play.
 
-There is no stable public release yet. Release downloads will be published on the [Apex Releases page](https://github.com/Kaizen6669/Apex-Downloader/releases) when they are ready.
+There is no stable public release yet. Release downloads will be published on the [Apex Releases page](https://github.com/Kaizen6669/Apex-Downloader/releases) when they are ready. Official APKs are signed with a permanent Apex release key; see [release signing instructions](docs/RELEASE_SIGNING.md).
 
 ## Features
 
