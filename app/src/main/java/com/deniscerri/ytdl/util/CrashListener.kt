@@ -10,7 +10,9 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlin.system.exitProcess
 
-class CrashListener(private val context: Context) : Thread.UncaughtExceptionHandler {
+class CrashListener(context: Context) : Thread.UncaughtExceptionHandler {
+
+    private val context = context.applicationContext ?: context
 
     private var previousHandler: Thread.UncaughtExceptionHandler? = null
 
@@ -52,11 +54,20 @@ class CrashListener(private val context: Context) : Thread.UncaughtExceptionHand
     }
 
     fun registerExceptionHandler() {
-        previousHandler = Thread.getDefaultUncaughtExceptionHandler()
-        Thread.setDefaultUncaughtExceptionHandler(this)
+        synchronized(registrationLock) {
+            // MainActivity can be recreated for configuration changes. Keep one process-wide
+            // handler and retain only the Application context, never a destroyed Activity.
+            if (registeredHandler != null) return
+            previousHandler = Thread.getDefaultUncaughtExceptionHandler()
+            Thread.setDefaultUncaughtExceptionHandler(this)
+            registeredHandler = this
+        }
     }
 
     companion object {
         private const val CRASH_LOG_TIMEOUT_MS = 5_000L
+        private val registrationLock = Any()
+        @Volatile
+        private var registeredHandler: CrashListener? = null
     }
 }
