@@ -212,6 +212,20 @@ open class WebViewActivity : BaseActivity() {
         webView?.loadUrl(url)
     }
 
+    override fun onDestroy() {
+        val currentWebView = webView
+        webView = null
+        currentWebView?.let { view ->
+            runCatching { view.stopLoading() }
+            runCatching { view.webChromeClient = null }
+            runCatching { view.webViewClient = WebViewClient() }
+            runCatching { (view.parent as? android.view.ViewGroup)?.removeView(view) }
+            runCatching { view.removeAllViews() }
+            runCatching { view.destroy() }
+        }
+        super.onDestroy()
+    }
+
     private suspend fun generateCookies() = withContext(Dispatchers.IO) {
         val cookies = cookiesViewModel.getCookiesFromDB(url).getOrNull()
         if (cookies == null) {
