@@ -524,7 +524,7 @@
     </plurals>
     <string name="rescan_from_scratch">Herscan vanaf begin</string>
     <string name="selected_cuts">Geselecteerde fragmenten</string>
-    <string name="welcome_title">Welcom bij YTDLnis</string>
+    <string name="welcome_title">Welcom bij Apex</string>
     <string name="welcome_restore_backup">Herstel met backup</string>
     <string name="welcome_perm_storage">Opslag toegang</string>
 </resources>
