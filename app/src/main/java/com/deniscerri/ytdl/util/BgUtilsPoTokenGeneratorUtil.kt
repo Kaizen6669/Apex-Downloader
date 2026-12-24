@@ -1,6 +1,5 @@
 package com.deniscerri.ytdl.util
 
-import android.R.attr.action
 import android.content.Context
 import android.content.Intent
 import android.os.Build
