@@ -289,6 +289,10 @@ class UpdateUtil(var context: Context) {
                         throw IOException("The downloaded file is not a valid Android APK.")
                     }
                 }
+                val archiveInfo = context.packageManager.getPackageArchiveInfo(downloadFile.absolutePath, 0)
+                if (archiveInfo?.packageName != BuildConfig.APPLICATION_ID) {
+                    throw IOException("The downloaded package is not an Apex update.")
+                }
 
                 if (destination.exists() && !destination.delete()) {
                     throw IOException("Could not replace the previous APK file.")
