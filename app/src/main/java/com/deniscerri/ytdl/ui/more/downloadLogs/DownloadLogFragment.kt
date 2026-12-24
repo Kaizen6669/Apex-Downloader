@@ -372,12 +372,20 @@ class DownloadLogFragment : Fragment() {
     }
 
     override fun onDestroyView() {
-        super.onDestroyView()
-        lifecycleScope.launch(Dispatchers.IO) {
-            runCatching {
-                File(requireContext().cacheDir, "log_viewer.html").delete()
+        if (::webView.isInitialized) {
+            runCatching { webView.stopLoading() }
+            runCatching { webView.removeJavascriptInterface("Android") }
+            runCatching { (webView.parent as? android.view.ViewGroup)?.removeView(webView) }
+            runCatching { webView.removeAllViews() }
+            runCatching { webView.destroy() }
+        }
+        val cacheDir = context?.cacheDir
+        if (cacheDir != null) {
+            lifecycleScope.launch(Dispatchers.IO) {
+                File(cacheDir, "log_viewer.html").delete()
             }
         }
+        super.onDestroyView()
     }
 
     inner class WebAppInterface {
