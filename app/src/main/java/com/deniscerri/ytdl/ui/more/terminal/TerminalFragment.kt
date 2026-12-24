@@ -368,13 +368,13 @@ class TerminalFragment : Fragment() {
                     reload(VirtualKeysInfo(virtualKeys, "", VirtualKeysConstants.CONTROL_CHARS_ALIASES))
                 }
 
-                sessionShareURL?.apply {
+                sessionShareURL?.let { shareValue ->
                     CoroutineScope(Dispatchers.IO).launch {
                         delay(500)
                         withContext(Dispatchers.Main) {
                             val writeYTDLPTerminal = sharedPreferences.getBoolean("write_ytdlp_terminal", true)
                             val commandPrefix = if (writeYTDLPTerminal) "yt-dlp" else ""
-                            val quotedShare = quoteShellArgument(sessionShareURL)
+                            val quotedShare = quoteShellArgument(shareValue)
                             val commandParts = if (sessionShareIsFile) {
                                 listOf(commandPrefix, "-a", quotedShare)
                             } else {
