@@ -8,12 +8,17 @@ plugins {
     id "org.jetbrains.kotlin.plugin.compose" version "2.3.0"
 }
 
-def properties = new Properties()
+def releaseSigningProperties = new Properties()
+def releaseSigningPropertiesFile = rootProject.file("keystore.properties")
+def hasApexReleaseSigning = releaseSigningPropertiesFile.exists() && releaseSigningPropertiesFile.length() > 0
+if (hasApexReleaseSigning) {
+    releaseSigningPropertiesFile.withInputStream { releaseSigningProperties.load(it) }
+}
+
 def versionMajor = 1
-def versionMinor = 9
-def versionPatch = 1
-def versionBuild = 1 // bump for dogfood builds, public betas, etc.
-//WHEN RELEASING BETA KEEP THE SAME VERSION AS LATEST STABLE, SO USERS CAN DOWNGRADE
+def versionMinor = 0
+def versionPatch = 0
+def versionBuild = 0
 def isBeta = false
 
 def versionExt = ""
@@ -28,27 +33,21 @@ android {
     namespace 'com.deniscerri.ytdl'
     compileSdk = 36
 
-    try {
-        def propertiesFile = rootProject.file("keystore.properties")
-        if(propertiesFile.text != ""){
-            properties.load(new FileInputStream(propertiesFile))
-
-            properties.load(new FileInputStream(propertiesFile))
-            signingConfigs {
-                debug {
-                    storeFile file(properties["signingConfig.storeFile"])
-                    storePassword properties["signingConfig.storePassword"]
-                    keyAlias properties["signingConfig.keyAlias"]
-                    keyPassword properties["signingConfig.keyPassword"]
-                }
+    if (hasApexReleaseSigning) {
+        signingConfigs {
+            apexRelease {
+                storeFile file(releaseSigningProperties["signingConfig.storeFile"])
+                storePassword releaseSigningProperties["signingConfig.storePassword"]
+                keyAlias releaseSigningProperties["signingConfig.keyAlias"]
+                keyPassword releaseSigningProperties["signingConfig.keyPassword"]
             }
         }
-    }catch(IOException ignored){}
+    }
     defaultConfig {
         applicationId "com.apex.downloader"
         minSdk 24
         targetSdk 36
-        versionCode versionMajor * 1000000 + versionMinor * 10000 + versionPatch * 100 + versionBuild
+        versionCode versionMajor * 1000000 + 100000 + versionMinor * 10000 + versionPatch * 100 + versionBuild
         versionName "${versionMajor}.${versionMinor}.${versionPatch}${versionExt}"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         archivesBaseName = "Apex-$versionName"
@@ -74,7 +73,7 @@ android {
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             debuggable false
-            signingConfig signingConfigs.debug
+            signingConfig hasApexReleaseSigning ? signingConfigs.apexRelease : signingConfigs.debug
         }
 
         debug {
