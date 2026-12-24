@@ -118,22 +118,23 @@ enum class MetadataTag(
         fun toParseMetadataArg(key: String, value: String) = setFieldArg("meta_$key", value)
 
         /** Sets meta_<key> to empty, yt-dlp then writes the tag empty and ffmpeg drops it */
-        fun disableArg(key: String) = ":(?P<meta_$key>)"
+        fun disableArg(key: String) = ": (?P<meta_$key>)".removePrefix(" ")
 
         /**
          * --parse-metadata argument that sets a yt-dlp field to a literal value. The leading space stops
          * yt-dlp reading the value as a field name, the regex drops it again and (?s) keeps multi line values.
          */
         fun setFieldArg(field: String, value: String): String {
-            // a trailing backslash would escape the FROM:TO separator and yt-dlp would reject the argument
+            // A trailing backslash would escape the FROM:TO separator and yt-dlp would reject the argument.
+            // Escape backslashes at the parser boundary, including those introduced to protect literal colons.
             val from = " " + value.trimEnd('\\').replace("%", "%%").replace(":", "\\:")
-            return from.replace("\\", "\\\\") + ":(?s) (?P<$field>.+)"
+            return from.replace("\\", "\\\\\\\\") + ":(?s)^ (?P<$field>.+)"
         }
 
-        private val setFieldRegexForm = Regex("""\(\?s\)\^ \(\?P<(\w+)>\.\+\)"""")
+        private val setFieldRegexForm = Regex("""\\(\\?s\\)\\^ \\(\\?P<(\\w+)>\\.\\+\\)""")
 
         /** Older commands in history wrote these as VALUE:field, so compare both forms as the same command */
-        fun normalizeForComparison(command: String) = command.replace(setFieldRegexForm, "$1\"")
+        fun normalizeForComparison(command: String) = command.replace(setFieldRegexForm, "$1\\"")
 
         private fun readValue(json: JsonObject, source: String): String? {
             val element = json.get(source) ?: return null
