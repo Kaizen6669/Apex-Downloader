@@ -580,7 +580,7 @@
         <item quantity="one">Varje minut</item>
         <item quantity="other">Var %d:e minut</item>
     </plurals>
-    <string name="bgutils_info">En leverantör av ursprungsverifieringstoken (POT) för yt-dlp.\nNär den är aktiverad kör YTDLnis HTTP-servern som skapar token och installerar insticksmodulen som yt-dlp använder.</string>
+    <string name="bgutils_info">En leverantör av ursprungsverifieringstoken (POT) för yt-dlp.\nNär den är aktiverad kör Apex HTTP-servern som skapar token och installerar insticksmodulen som yt-dlp använder.</string>
     <string name="bgutils_pot_generation_script">Genereringsskript</string>
     <string name="bgutils_pot_generation_server">HTTP-server</string>
     <string name="bgutils_pot_generation_script_summary">Varje yt-dlp-anrop måste starta en ny JavaScript-miljö för att köra skriptet. Metoden rekommenderas inte vid hög samtidighet.</string>
@@ -593,7 +593,7 @@
     <string name="notset">Inte angivet</string>
     <string name="external">Extern</string>
     <string name="exit">Avsluta</string>
-    <string name="packages_description">Paket är hjälpprogram som YTDLnis använder för yt-dlp-kommandon. Vissa medföljer redan, men du kan installera nyare publicerade versioner utan att uppdatera appen. De installerade APK-filerna ersätter versionerna som medföljer appen.</string>
+    <string name="packages_description">Paket är hjälpprogram som Apex använder för yt-dlp-kommandon. Vissa medföljer redan, men du kan installera nyare publicerade versioner utan att uppdatera appen. De installerade APK-filerna ersätter versionerna som medföljer appen.</string>
     <string name="bgutils_pot_generation_script_info">För att använda BgUtils POT Provider behöver appen hämta arkivet Brainicism/bgutil-ytdlp-pot-provider från GitHub och starta installationen. Det kan ta en stund. Vill du fortsätta nu?</string>
     <string name="burn_subs">Bränn in undertexter</string>
     <string name="check_clipboard_home_summary">Identifiera automatiskt webbadresser i urklipp på startsidan</string>
@@ -648,7 +648,7 @@
     <string name="merge_cuts">Slå ihop klipp till en fil</string>
     <string name="write_ytdlp_terminal">Skriv automatiskt yt-dlp i terminalen</string>
     <string name="clear">Rensa</string>
-    <string name="welcome_title">Välkommen till YTDLnis</string>
+    <string name="welcome_title">Välkommen till Apex</string>
     <string name="welcome_subtitle">Hämta video och ljud med yt-dlp. Vi börjar med några inställningar.</string>
     <string name="welcome_get_started">Kom igång</string>
     <string name="welcome_restore_backup">Återställ från säkerhetskopia</string>
@@ -658,7 +658,7 @@
     <string name="welcome_guide_summary">Guiden handlar om appen, hämtningar, kommandmallar och hur du löser vanliga problem. Du kan öppna den från webbplatsen när som helst.</string>
     <string name="welcome_open_guide">Öppna guiden</string>
     <string name="welcome_permissions_title">Behörigheter</string>
-    <string name="welcome_permissions_summary">YTDLnis fungerar bäst med dessa. Du kan ändra dem senare i inställningarna.</string>
+    <string name="welcome_permissions_summary">Apex fungerar bäst med dessa. Du kan ändra dem senare i inställningarna.</string>
     <string name="welcome_perm_storage">Lagringsåtkomst</string>
     <string name="welcome_perm_storage_summary">Krävs för att spara hämtningarna på enheten.</string>
     <string name="welcome_perm_notifications">Aviseringar</string>
@@ -671,7 +671,7 @@
     <string name="welcome_allowed">Tillåtet</string>
     <string name="welcome_required">Krävs</string>
     <string name="welcome_updates_title">Uppdateringar</string>
-    <string name="welcome_updates_summary">Välj hur YTDLnis hålls uppdaterat.</string>
+    <string name="welcome_updates_summary">Välj hur Apex hålls uppdaterat.</string>
     <string name="welcome_next">Nästa</string>
     <string name="welcome_finish">Slutför</string>
     <string name="lyrics">Låttexter</string>
@@ -747,7 +747,7 @@
     <string name="installer_system_unavailable">Inte tillgängligt i det här bygget. Välj Shizuku eller ett installationsprogram nedan</string>
     <string name="installer_shizuku_description">Installerar i bakgrunden via Shizuku</string>
     <string name="installer_shizuku_not_running">Shizuku körs inte. Starta det först</string>
-    <string name="allow_install_unknown_apps">Tillåt att YTDLnis installerar appar och försök igen</string>
+    <string name="allow_install_unknown_apps">Tillåt att Apex installerar appar och försök igen</string>
     <string name="install_cancelled">Installationen avbröts</string>
     <string name="install_failed_code">Installationen misslyckades (kod %1$s)</string>
     <string name="install_failed_incompatible">Installationen misslyckades: den installerade versionen är signerad med en annan nyckel. Avinstallera den först</string>
