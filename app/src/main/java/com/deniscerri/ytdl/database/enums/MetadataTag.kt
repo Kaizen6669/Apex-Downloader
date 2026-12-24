@@ -118,7 +118,7 @@ enum class MetadataTag(
         fun toParseMetadataArg(key: String, value: String) = setFieldArg("meta_$key", value)
 
         /** Sets meta_<key> to empty, yt-dlp then writes the tag empty and ffmpeg drops it */
-        fun disableArg(key: String) = ": (?P<meta_$key>)".removePrefix(" ")
+        fun disableArg(key: String) = ":(?P<meta_$key>)"
 
         /**
          * --parse-metadata argument that sets a yt-dlp field to a literal value. The leading space stops
@@ -131,7 +131,7 @@ enum class MetadataTag(
             return from.replace("\\", "\\\\\\\\") + ":(?s)^ (?P<$field>.+)"
         }
 
-        private val setFieldRegexForm = Regex("""\\(\\?s\\)\\^ \\(\\?P<(\\w+)>\\.\\+\\)""")
+        private val setFieldRegexForm = Regex("""\(\?s\)\^ \(\?P<(\w+)>.+\)""")
 
         /** Older commands in history wrote these as VALUE:field, so compare both forms as the same command */
         fun normalizeForComparison(command: String) = command.replace(setFieldRegexForm, "$1\\"")
