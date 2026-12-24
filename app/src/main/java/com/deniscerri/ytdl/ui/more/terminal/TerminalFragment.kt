@@ -39,7 +39,6 @@ import com.deniscerri.ytdl.ui.more.terminal.virtualkeys.VirtualKeysListener
 import com.deniscerri.ytdl.ui.more.terminal.virtualkeys.VirtualKeysView
 import com.deniscerri.ytdl.util.FileUtil
 import com.deniscerri.ytdl.util.NotificationUtil
-import com.deniscerri.ytdl.ui.more.terminal.escapeForDoubleQuotedShellArgument
 import com.deniscerri.ytdl.util.UiUtil
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomappbar.BottomAppBar
@@ -73,6 +72,7 @@ class TerminalFragment : Fragment() {
     private var sessionInitJob: Job? = null
     private var newSession = false
     private var sessionShareURL: String? = null
+    private var sessionShareIsFile = false
 
     private fun terminalZoom(): Int {
         val zoom = sharedPreferences.getFloat("terminal_text_zoom", 35f)
@@ -109,6 +109,7 @@ class TerminalFragment : Fragment() {
         }
         newSession = arguments?.getBoolean("new") ?: false
         sessionShareURL = arguments?.getString("share")?.ifEmpty { null }
+        sessionShareIsFile = arguments?.getBoolean("share_is_file") ?: false
 
         terminalViewModel.setTerminalView(terminalView)
         terminalViewModel.setVirtualKeysView(virtualKeysView)
@@ -372,8 +373,14 @@ class TerminalFragment : Fragment() {
                         delay(500)
                         withContext(Dispatchers.Main) {
                             val writeYTDLPTerminal = sharedPreferences.getBoolean("write_ytdlp_terminal", true)
-                            val escapedShare = escapeForDoubleQuotedShellArgument(sessionShareURL)
-                            session.write("${if (writeYTDLPTerminal) "" else "yt-dlp"} \"$escapedShare\"")
+                            val commandPrefix = if (writeYTDLPTerminal) "yt-dlp" else ""
+                            val quotedShare = quoteShellArgument(sessionShareURL)
+                            val commandParts = if (sessionShareIsFile) {
+                                listOf(commandPrefix, "-a", quotedShare)
+                            } else {
+                                listOf(commandPrefix, quotedShare)
+                            }
+                            session.write(commandParts.filter { it.isNotBlank() }.joinToString(" "))
                         }
                     }
                 }
