@@ -20,7 +20,6 @@ import okhttp3.Request
 import java.io.File
 import java.io.IOException
 import java.util.zip.ZipFile
-import java.io.InputStreamReader
 import java.net.HttpURLConnection
 import java.net.URL
 import kotlin.coroutines.cancellation.CancellationException
@@ -120,22 +119,32 @@ class UpdateUtil(var context: Context) {
     }
 
     private fun fetchReleases(): List<GithubRelease> {
-        val conn: HttpURLConnection
-        var json = listOf<GithubRelease>()
-        try {
-            conn = URL(RELEASES_URL).openConnection() as HttpURLConnection
+        var connection: HttpURLConnection? = null
+        return try {
+            val conn = URL(RELEASES_URL).openConnection() as HttpURLConnection
+            connection = conn
             conn.requestMethod = "GET"
-            conn.connectTimeout = 10000
-            conn.readTimeout = 5000
-            if (conn.responseCode < 300) {
-                val myType = object : TypeToken<List<GithubRelease>>() {}.type
-                json = Gson().fromJson(InputStreamReader(conn.inputStream), myType)
+            conn.connectTimeout = 10_000
+            conn.readTimeout = 5_000
+            conn.setRequestProperty("Accept", "application/vnd.github+json")
+            conn.setRequestProperty("User-Agent", "Apex-Downloader")
+
+            val myType = object : TypeToken<List<GithubRelease>>() {}.type
+            if (conn.responseCode !in 200..299) {
+                val detail = conn.errorStream?.bufferedReader()?.use { it.readText() }?.take(500)
+                Log.w(tag, "GitHub release request failed: HTTP ${conn.responseCode} ${detail.orEmpty()}")
+                emptyList()
+            } else {
+                conn.inputStream.bufferedReader(Charsets.UTF_8).use { reader ->
+                    Gson().fromJson<List<GithubRelease>>(reader, myType).orEmpty()
+                }
             }
-            conn.disconnect()
         } catch (e: Exception) {
-            Log.e(tag, e.toString())
+            Log.e(tag, "Could not fetch Apex releases", e)
+            emptyList()
+        } finally {
+            connection?.disconnect()
         }
-        return json
     }
 
     data class YTDLPUpdateResponse (
