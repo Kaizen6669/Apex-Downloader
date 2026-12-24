@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   build-debug:
-    name: Build Apex GitHub debug APK
+    name: Build Apex GitHub debug APKs
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -47,13 +47,46 @@ jobs:
       - name: Prepare local Gradle properties
         run: touch local.properties
 
-      - name: Build Apex debug APK
+      - name: Build Apex debug APKs
         run: bash ./gradlew --no-daemon :app:assembleGithubDebug
 
-      - name: Upload Apex APKs
+      # Keep each architecture in its own artifact so users only download what they need.
+      - name: Upload ARM64 APK
         uses: actions/upload-artifact@v4
         with:
-          name: apex-github-debug-apks
-          path: app/build/outputs/apk/github/debug/*.apk
+          name: Apex-arm64-v8a
+          path: app/build/outputs/apk/github/debug/*arm64-v8a*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload ARMv7 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Apex-armeabi-v7a
+          path: app/build/outputs/apk/github/debug/*armeabi-v7a*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload x86 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Apex-x86
+          path: app/build/outputs/apk/github/debug/*x86-debug-github.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload x86_64 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Apex-x86_64
+          path: app/build/outputs/apk/github/debug/*x86_64*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Universal APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Apex-universal
+          path: app/build/outputs/apk/github/debug/*universal*.apk
           if-no-files-found: error
           retention-days: 14
