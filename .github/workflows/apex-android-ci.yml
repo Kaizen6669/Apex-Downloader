@@ -56,7 +56,20 @@ jobs:
         run: bash ./gradlew --no-daemon :app:assembleGithubDebug
 
       - name: Run Apex debug lint
+        id: lint
+        continue-on-error: true
         run: bash ./gradlew --no-daemon :app:lintGithubDebug
+
+      - name: Upload lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Apex-lint-reports
+          path: |
+            app/build/reports/lint-results-*.html
+            app/build/reports/lint-results-*.xml
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Run Apex debug unit tests
         run: bash ./gradlew --no-daemon :app:testGithubDebugUnitTest
@@ -140,3 +153,9 @@ jobs:
           path: app/build/outputs/apk/github/debug/*universal*.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Fail job if lint reported errors
+        if: steps.lint.outcome == 'failure'
+        run: |
+          echo "Android lint reported errors. See the uploaded Apex-lint-reports artifact."
+          exit 1
