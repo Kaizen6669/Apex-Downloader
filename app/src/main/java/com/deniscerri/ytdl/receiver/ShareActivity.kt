@@ -177,8 +177,8 @@ class ShareActivity : BaseActivity() {
 
                 val sharedType = intent.type?.takeIf { it.isNotBlank() } ?: "application/octet-stream"
                 val safeIntent = Intent(this, MainActivity::class.java).apply {
-                    action = Intent.ACTION_SEND
-                    type = sharedType
+                    setAction(Intent.ACTION_SEND)
+                    setType(sharedType)
                     putExtra(Intent.EXTRA_STREAM, sharedUri)
                     clipData = ClipData.newUri(contentResolver, "Apex shared file", sharedUri)
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
