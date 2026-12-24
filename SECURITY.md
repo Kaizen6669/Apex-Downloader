@@ -1,27 +1,30 @@
-# Privacy policy
+# Apex Security and Privacy Policy
 
 ## Supported versions
 
-The latest release / beta version is supported.
+The latest stable and beta versions of Apex are supported.
 
 ## Reporting a vulnerability
 
-Create an issue in the GitHub issue tracker or try to contact me through Telegram or the Discord server.
-If the vulnerability is accepted, expect anew release of the YTDLnis that fixes that vulnerability.
+Report security vulnerabilities through the issue tracker in the Apex GitHub repository:
+https://github.com/Kaizen6669/Apex-Downloader/issues
+
+Please avoid posting exploitable details publicly until a fix is available.
 
 ## Privacy
-YTDLnis respects your privacy. It does not ask you for additional permissions and does not install unnecessary components. We do not sponsor ads. Our privacy policy gives detailed information on what data the app stores in order to work, how it is being used, and how the app protects your personal information.
 
-## Information collection and information Use
+Apex is an open-source downloader. The application does not include usage analytics, advertising trackers, or user profiling.
 
-YTDLnis respects personal data. Users have the option to refrain from utilizing data storage features such as logging their downloads or storing website cookies in the app. They have the ability to delete the data or disable the features.
-The application does not gather any information regarding its usage, nor does it create user profiles or track user activity.
-YTDLnis doesn't share your data with third parties. 
-YTDLnis only requires media access as a permission to transfer files to the device or access the downloaded files created from the app only, but the app never accesses any other data.
+Apex stores information locally when needed for its features. This can include download history, logs, website cookies that you choose to import, settings, and backup data. You can manage or delete this information using the app's controls.
 
-## Open source software
-YTDLnis is an open source software that is built for learning and research purposes. We welcome and encourage collaboration and contributions from the community to help improve the app.
+Apex does not intentionally transmit this locally stored information to its maintainers. Network requests are made to services required by app features, such as supported media websites, yt-dlp update sources, and configured integrations.
 
-## 📎Changes to privacy policy
+The app requests permissions needed for its functions, such as saving downloaded files and showing download notifications. Review Android's permission prompts and the app's settings before granting access.
 
-By using the YTDLnis app, you consent to the handling of your information as outlined in this privacy policy. If you have any questions or concerns about our privacy policy, you are free to open an issue to ask about it or ask at the official Telegram channel of the app.
+## Open-source software and attribution
+
+Apex is a fork of YTDLnis and retains its upstream open-source license and required notices. It also includes and uses third-party open-source components, each subject to its own license.
+
+## Changes to this policy
+
+This policy may be updated as Apex changes. The current version is maintained in the Apex repository.
