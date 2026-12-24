@@ -25,6 +25,7 @@ import com.deniscerri.ytdl.R
 import com.deniscerri.ytdl.database.viewmodel.CookieViewModel
 import com.deniscerri.ytdl.ui.BaseActivity
 import com.deniscerri.ytdl.util.Extensions.isYoutubeURL
+import com.deniscerri.ytdl.util.isAllowedHttpUrl
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
@@ -49,7 +50,13 @@ open class WebViewActivity : BaseActivity() {
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.webview_activity)
-        url = intent.getStringExtra("url") ?: return finish()
+        val requestedUrl = intent.getStringExtra("url")
+        if (requestedUrl.isNullOrBlank() || !isAllowedHttpUrl(requestedUrl)) {
+            Toast.makeText(this, R.string.errored, Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
+        url = requestedUrl
         description = intent.getStringExtra("description") ?: ""
 
         val incognito = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -199,9 +206,8 @@ open class WebViewActivity : BaseActivity() {
                         view: WebView?,
                         request: WebResourceRequest?
                     ): Boolean {
-                        if (request?.url?.scheme?.contains("http") == false) {
-                            return true
-                        }
+                        val target = request?.url?.toString() ?: return true
+                        if (!isAllowedHttpUrl(target)) return true
                         return super.shouldOverrideUrlLoading(view, request)
                     }
                 }
