@@ -49,7 +49,7 @@ jobs:
                   if default is not None:
                       return default
                   raise SystemExit(f"Missing {name} in app/build.gradle")
-              return match.group(1).strip('"'')
+              return match.group(1).strip("\"'")
 
           major = int(value("versionMajor"))
           minor = int(value("versionMinor"))
