@@ -607,7 +607,7 @@
         <service
             android:name=".services.BgUtilsPoTokenGeneratorService"
             android:foregroundServiceType="specialUse"
-            android:exported="true"
+            android:exported="false"
             />
 
         <service
