@@ -1,6 +1,7 @@
 package com.deniscerri.ytdl.receiver
 
 import android.annotation.SuppressLint
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -159,9 +160,30 @@ class ShareActivity : BaseActivity() {
         val action = intent.action
         Log.e("aa", intent.toString())
         if (Intent.ACTION_SEND == action || Intent.ACTION_VIEW == action) {
-            if (intent.getStringExtra(Intent.EXTRA_TEXT) == null && Intent.ACTION_SEND == action){
-                intent.setClass(this, MainActivity::class.java)
-                startActivity(intent)
+            if (intent.getStringExtra(Intent.EXTRA_TEXT) == null && Intent.ACTION_SEND == action) {
+                val sharedUri = if (Build.VERSION.SDK_INT >= 33) {
+                    intent.getParcelableExtra(Intent.EXTRA_STREAM, android.net.Uri::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    intent.getParcelableExtra(Intent.EXTRA_STREAM) as? android.net.Uri
+                }
+
+                // Only forward the one content URI the app needs. Never relaunch the caller's
+                // original implicit intent or carry over arbitrary extras, components, or flags.
+                if (sharedUri?.scheme != "content") {
+                    finishAffinity()
+                    return
+                }
+
+                val sharedType = intent.type?.takeIf { it.isNotBlank() } ?: "application/octet-stream"
+                val safeIntent = Intent(this, MainActivity::class.java).apply {
+                    action = Intent.ACTION_SEND
+                    type = sharedType
+                    putExtra(Intent.EXTRA_STREAM, sharedUri)
+                    clipData = ClipData.newUri(contentResolver, "Apex shared file", sharedUri)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                startActivity(safeIntent)
                 finishAffinity()
                 return
             }
