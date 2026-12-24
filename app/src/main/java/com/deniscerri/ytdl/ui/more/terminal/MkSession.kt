@@ -309,7 +309,7 @@ object MkSession {
                         if (!out.canonicalPath.startsWith(dir.canonicalPath)) return@forEach
                         out.parentFile?.mkdirs()
                         z.getInputStream(entry).use { input -> out.outputStream().use { input.copyTo(it) } }
-                        out.setReadable(true, false)
+                        out.setReadable(true, true)
                     }
                 }
                 marker.writeText(version)
