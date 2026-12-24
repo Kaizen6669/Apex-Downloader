@@ -1,0 +1,10 @@
+Apex 1.0.0 is the first official Apex release.
+
+Highlights:
+- Apex application identity and original Apex launcher branding.
+- Video and audio downloads powered by yt-dlp.
+- Download queues, scheduling, history, and logs.
+- Media processing, custom commands, cookies, and backup/restore.
+- Apex-specific update source and repository documentation.
+
+Apex is an independent fork based on YTDLnis. Upstream and third-party license notices remain included.
