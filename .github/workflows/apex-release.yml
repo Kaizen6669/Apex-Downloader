@@ -75,8 +75,7 @@ jobs:
           from pathlib import Path
 
           def escape(value: str) -> str:
-              return (value.replace("\\\\", "\\\\\\\\")
-                           .replace("\\", "\\\\")
+              return (value.replace("\\", "\\\\")
                            .replace("\n", "\\n")
                            .replace("\r", "\\r")
                            .replace("=", "\\=")
